@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+<title>Lean Playground — изучайте Lean 4 на iPhone и iPad</title>
+<meta name="description" content="Lean 4 на iPhone и iPad: 80 уроков, 254 карточки и 12 лабораторий. Доказывайте касаниями или кодом — Lean работает на устройстве без сети. Основы Mathlib.">
+<link rel="canonical" href="https://sergii-ziborov.github.io/lean-playground-site/ru/">
+<link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/">
+<link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/">
+<link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lean Playground">
+<meta property="og:title" content="Lean Playground — изучайте Lean 4 на iPhone и iPad">
+<meta property="og:description" content="Lean 4 на iPhone и iPad: 80 уроков, 254 карточки и 12 лабораторий. Доказывайте касаниями или кодом — Lean работает на устройстве без сети. Основы Mathlib.">
+<meta property="og:url" content="https://sergii-ziborov.github.io/lean-playground-site/ru/">
+<meta property="og:image" content="https://sergii-ziborov.github.io/lean-playground-site/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lean Playground: Lean 4 на iPhone и iPad, редактор «Шаги» на iPhone">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean Playground — изучайте Lean 4 на iPhone и iPad">
+<meta name="twitter:description" content="Lean 4 на iPhone и iPad: 80 уроков, 254 карточки и 12 лабораторий. Доказывайте касаниями или кодом — Lean работает на устройстве без сети. Основы Mathlib.">
+<meta name="twitter:image" content="https://sergii-ziborov.github.io/lean-playground-site/assets/og-ru.png">
+<meta name="twitter:image:alt" content="Lean Playground: Lean 4 на iPhone и iPad, редактор «Шаги» на iPhone">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=90ac37d0">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "MobileApplication",
+ "name": "Lean Playground",
+ "description": "Lean 4 на iPhone и iPad: 80 уроков, 254 карточки и 12 лабораторий. Доказывайте касаниями или кодом — Lean работает на устройстве без сети. Основы Mathlib.",
+ "url": "https://sergii-ziborov.github.io/lean-playground-site/ru/",
+ "installUrl": "https://apps.apple.com/app/id6838886059",
+ "image": "https://sergii-ziborov.github.io/lean-playground-site/assets/icon-512.png",
+ "screenshot": [
+  "https://sergii-ziborov.github.io/lean-playground-site/assets/shots/iphone-1-ru.jpg",
+  "https://sergii-ziborov.github.io/lean-playground-site/assets/shots/iphone-2-ru.jpg",
+  "https://sergii-ziborov.github.io/lean-playground-site/assets/shots/iphone-3-ru.jpg",
+  "https://sergii-ziborov.github.io/lean-playground-site/assets/shots/iphone-4-ru.jpg",
+  "https://sergii-ziborov.github.io/lean-playground-site/assets/shots/iphone-5-ru.jpg",
+  "https://sergii-ziborov.github.io/lean-playground-site/assets/shots/iphone-6-ru.jpg"
+ ],
+ "operatingSystem": "iOS",
+ "softwareRequirements": "iOS 18.0 or later",
+ "applicationCategory": "EducationalApplication",
+ "inLanguage": [
+  "en",
+  "ru"
+ ],
+ "isAccessibleForFree": false,
+ "offers": {
+  "@type": "Offer",
+  "price": "4.99",
+  "priceCurrency": "USD",
+  "url": "https://apps.apple.com/app/id6838886059"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Serhii Ziborov"
+ },
+ "publisher": {
+  "@type": "Person",
+  "name": "Serhii Ziborov"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Можно ли изучать Lean 4 на iPhone или iPad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да. В Lean Playground 80 уроков в 13 модулях, 254 карточки и 12 лабораторий, а сам Lean 4 работает внутри приложения. Каждый пример, упражнение и ваш файл проверяет на устройстве настоящий Lean, а не имитация."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Работает ли приложение без интернета?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да. Lean работает на устройстве, аккаунта нет. Модули 1 и 2 встроены в приложение; остальные модули и, если нужно, основы Mathlib скачиваются один раз из открытых файлов на GitHub и дальше работают без сети."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Есть ли в приложении Mathlib?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Есть основы Mathlib — загрузка по желанию: 418,5 МБ, около 2,4 ГБ на устройстве. В них повседневная часть Mathlib: тактики ring, linarith, norm_num, positivity, field_simp и gcongr; ℕ, ℤ, ℚ, ℝ, ℂ и ZMod n; простые числа, делители, конечные суммы, множества, порядки, группы и простые графы. Это не весь Mathlib: топологии и анализа нет, и приложение скажет, если файлу нужен модуль, которого в основах нет. Самому курсу Mathlib не нужен."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Нужно ли сначала знать программирование или высшую математику?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Первый модуль начинается с #eval и типов, второй учит читать цель и доказывать касаниями. При первом запуске вы выбираете путь — «Я программирую» или «Я изучаю математику», — и «Учёба» подскажет, с чего начать."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Можно ли работать со своими файлами и проектами с GitHub?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да. Создавайте файлы .lean и проекты в Playground, импортируйте из GitHub открытый репозиторий, папку, файл или gist (до 1000 файлов .lean и 40 МБ) и делитесь файлом .lean или проектом в архиве .zip. Каждый файл проверяется отдельно: импорт ваших файлов друг из друга пока не поддерживается, а файлы, которым нужны другие пакеты, кроме основ Mathlib, помечены."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Сколько стоит? Есть ли подписка?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Одна покупка для iPhone и iPad; цену в вашей валюте показывает App Store (в США — 4,99 $). Все уроки, колоды, лаборатории и пакеты курса включены. Без подписки, встроенных покупок и рекламы."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "На каких устройствах оно работает?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "На iPhone и iPad с iOS 18 и новее. Для установки основ Mathlib нужно около 2,8 ГБ свободного места."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Это официальное приложение Lean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Это независимое приложение Serhii Ziborov; его не создавали и не одобряли Lean FRO и сообщество Mathlib. Lean 4 и Mathlib — открытые проекты с лицензией Apache 2.0, их лицензии перечислены в приложении: «О приложении и лицензии» → «Лицензии»."
+   }
+  }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="./"><img src="../assets/icon-64.png" width="32" height="32" alt="">Lean Playground</a>
+<nav class="site-nav" aria-label="Разделы"><ul><li><a href="#features">Возможности</a></li><li><a href="#course">Курс</a></li><li><a href="#labs">Лаборатории</a></li><li><a href="#mathlib">Mathlib</a></li><li><a href="#faq">Вопросы</a></li></ul></nav>
+<a class="lang-switch" href="../" hreflang="en" lang="en">English</a>
+</div>
+</header>
+<main id="main">
+<div class="container">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-text">
+<p class="eyebrow">Lean 4 на iPhone и iPad</p>
+<h1 id="hero-title">Учите Lean 4 на доказательствах.</h1>
+<p class="lead">80 уроков, 254 карточки и 12 лабораторий — и сам Lean, который работает на вашем iPhone или iPad. Коснитесь цели, чтобы сделать следующий шаг, или напишите код сами: Lean проверит каждый шаг прямо на устройстве, даже без сети.</p>
+<div class="hero-store">
+<a class="badge-link" href="https://apps.apple.com/app/id6838886059" aria-describedby="hero-soon"><img src="../assets/badges/appstore-white-ru.svg" width="162" height="54" alt="Загрузите в App Store"></a>
+<p class="note" id="hero-soon">Скоро в App Store.</p>
+</div>
+<p class="price">Одна покупка для iPhone и iPad — цену в вашей валюте покажет App Store. iOS 18 и новее.</p>
+<p class="hero-more"><a href="#course">Посмотреть курс&nbsp;<span aria-hidden="true">↓</span></a></p>
+<ul class="chips"><li>80 уроков · 13 модулей</li><li>254 карточки</li><li>12 лабораторий</li><li>Работает без сети</li><li>Без аккаунта и рекламы</li></ul>
+</div>
+<div class="hero-device"><picture><source type="image/webp" srcset="../assets/hero-steps-ru.webp"><img src="../assets/hero-steps-ru.png" width="680" height="1304" alt="Редактор «Шаги» на iPhone: доказательство того, что из P ∧ Q следует Q ∧ P." fetchpriority="high"></picture></div>
+</section>
+</div>
+<section id="screens" class="section" aria-labelledby="screens-title">
+<div class="container">
+<h2 id="screens-title">Внутри приложения</h2>
+<ul class="strip" aria-label="Снимки экрана" tabindex="0">
+<li><picture><source type="image/webp" srcset="../assets/shots/iphone-1-ru.webp"><img src="../assets/shots/iphone-1-ru.jpg" width="560" height="1217" alt="Доказывайте касаниями: редактор «Шаги» после одного касания делит цель Q ∧ P на две." loading="lazy"></picture></li>
+<li><picture><source type="image/webp" srcset="../assets/shots/iphone-2-ru.webp"><img src="../assets/shots/iphone-2-ru.jpg" width="560" height="1217" alt="80 уроков, 13 модулей: урок об индукции со схемой базы и шага." loading="lazy"></picture></li>
+<li><picture><source type="image/webp" srcset="../assets/shots/iphone-3-ru.webp"><img src="../assets/shots/iphone-3-ru.jpg" width="560" height="1217" alt="Почему тестов недостаточно: вкладка «Лаборатории» с первыми карточками — «Тесты и доказательство», «Середина, которая переполняется», «Деньги из воздуха»." loading="lazy"></picture></li>
+<li><picture><source type="image/webp" srcset="../assets/shots/iphone-4-ru.webp"><img src="../assets/shots/iphone-4-ru.jpg" width="560" height="1217" alt="Основы Mathlib без сети: файл с ring и linarith на вещественных числах, отмеченный «Доказано»." loading="lazy"></picture></li>
+<li><picture><source type="image/webp" srcset="../assets/shots/iphone-5-ru.webp"><img src="../assets/shots/iphone-5-ru.jpg" width="560" height="1217" alt="254 карточки: обратная сторона карточки со значением, примером и кнопками «Знаю» и «Не знаю»." loading="lazy"></picture></li>
+<li><picture><source type="image/webp" srcset="../assets/shots/iphone-6-ru.webp"><img src="../assets/shots/iphone-6-ru.jpg" width="560" height="1217" alt="Ваши проекты на Lean: Playground с проектами, файлами и установленными основами Mathlib." loading="lazy"></picture></li>
+</ul>
+</div>
+</section>
+<section id="features" class="section" aria-labelledby="features-title">
+<div class="container">
+<h2 id="features-title">Что можно делать</h2>
+<ul class="features">
+<li class="card feature"><span class="pill" aria-hidden="true">constructor</span><h3>Доказывайте касаниями</h3><p>Коснитесь цели или гипотезы — приложение предложит следующие шаги и покажет строку Lean, которую вставит каждый из них. Верен ли шаг, решает Lean после того, как вы его сделали.</p></li>
+<li class="card feature"><span class="pill" aria-hidden="true">#check Nat.add_comm</span><h3>Или пишите код</h3><p>Редактор Lean с символами над клавиатурой и вводом вида <code>\and</code>. У каждой ошибки — понятное объяснение, а «Запуск» показывает результаты <code>#eval</code> и <code>#check</code>.</p></li>
+<li class="card feature"><span class="pill" aria-hidden="true">⊢ Q ∧ P</span><h3>Уроки, которые объясняют</h3><p>В каждом уроке — примеры, которые можно запустить, картинки состояния доказательства, типичная ошибка с исправлением, мини-тест и итог.</p></li>
+<li class="card feature"><span class="pill" aria-hidden="true">rfl</span><h3>Карточки, которые возвращаются</h3><p>254 карточки в 14 колодах, одна из них — о сообщениях об ошибках Lean. Переверните, свайп вправо — знаю, влево — не знаю; интервальное повторение вернёт то, что забывается.</p></li>
+<li class="card feature"><span class="pill" aria-hidden="true">Logic.zip</span><h3>Ваши проекты</h3><p>Храните файлы .lean в проектах. Импортируйте из GitHub открытый репозиторий, папку, файл или gist и делитесь проектом в архиве .zip.</p></li>
+<li class="card feature"><span class="pill" aria-hidden="true">⌘R</span><h3>На iPad — рядом</h3><p>На iPad код и состояние доказательства видны рядом, а в уроках упражнение стоит рядом с текстом. С клавиатурой файл запускается по ⌘R.</p></li>
+</ul>
+</div>
+</section>
+<section id="course" class="section" aria-labelledby="course-title">
+<div class="container">
+<h2 id="course-title">80 уроков в 13 модулях</h2>
+<p class="intro">От первого <code>#eval</code> до доказательств о программах. Модули 1 и 2 уже в приложении, остальные скачиваются один раз, когда вы их откроете, и все они входят в покупку.</p>
+<div class="course-cols">
+<div class="course-col">
+<div class="group"><h3>Основы</h3>
+<ol class="modules card" start="1">
+<li><span class="mod-num tint-blue" aria-hidden="true">1</span><span class="mod-body"><span class="mod-title">От знакомого кода к первой теореме</span><span class="mod-summary">Запуск кода, типы, своя функция и переход от теста к утверждению.</span></span><span class="mod-count">5 уроков</span></li>
+<li><span class="mod-num tint-indigo" aria-hidden="true">2</span><span class="mod-body"><span class="mod-title">Цели, гипотезы и визуальные шаги</span><span class="mod-summary">Чтение состояния доказательства и доказательства касаниями.</span></span><span class="mod-count">5 уроков</span></li>
+<li><span class="mod-num tint-teal" aria-hidden="true">3</span><span class="mod-body"><span class="mod-title">Равенства и преобразования</span><span class="mod-summary">rw, unfold и simp: меняем цель шаг за шагом.</span></span><span class="mod-count">5 уроков</span></li>
+<li><span class="mod-num tint-purple" aria-hidden="true">4</span><span class="mod-body"><span class="mod-title">Чтение составных утверждений</span><span class="mod-summary">«Или», отрицание, эквивалентность и «существует».</span></span><span class="mod-count">5 уроков</span></li>
+<li><span class="mod-num tint-green" aria-hidden="true">5</span><span class="mod-body"><span class="mod-title">Доказательства про данные и функции</span><span class="mod-summary">Bool и Prop, Option, свои типы, списки и первая индукция.</span></span><span class="mod-count">5 уроков</span></li>
+</ol></div>
+<div class="group"><h3>Логика и математика</h3>
+<ol class="modules card" start="6">
+<li><span class="mod-num tint-orange" aria-hidden="true">6</span><span class="mod-body"><span class="mod-title">Математическая логика</span><span class="mod-summary">Таблицы истинности, законы логики, классические рассуждения, кванторы и их порядок, высказывания как типы, множества, равенство, формулы как данные и диагональный аргумент.</span></span><span class="mod-count">10 уроков</span></li>
+<li><span class="mod-num tint-pink" aria-hidden="true">7</span><span class="mod-body"><span class="mod-title">Индукция и свойства алгоритмов</span><span class="mod-summary">Индукция по спискам и вспомогательные леммы.</span></span><span class="mod-count">5 уроков</span></li>
+<li><span class="mod-num tint-red" aria-hidden="true">8</span><span class="mod-body"><span class="mod-title">Дискретная математика</span><span class="mod-summary">Чётность, суммы, сильная индукция, отношения и функции, принцип Дирихле, арифметика остатков, алгоритм Евклида, рекуррентные соотношения, комбинаторика и графы — с доказательствами в Lean.</span></span><span class="mod-count">10 уроков</span></li>
+</ol></div>
+</div>
+<div class="course-col">
+<div class="group"><h3>Программы</h3>
+<ol class="modules card" start="9">
+<li><span class="mod-num tint-blue" aria-hidden="true">9</span><span class="mod-body"><span class="mod-title">Функциональное программирование на Lean</span><span class="mod-summary">Записи, деревья, ошибки как значения, классы типов, функции высшего порядка и завершаемость.</span></span><span class="mod-count">5 уроков</span></li>
+<li><span class="mod-num tint-indigo" aria-hidden="true">10</span><span class="mod-body"><span class="mod-title">Прикладная верификация для разработчика</span><span class="mod-summary">Спецификации, которые ловят ошибочные реализации.</span></span><span class="mod-count">5 уроков</span></li>
+</ol></div>
+<div class="group"><h3>Lean в работе</h3>
+<ol class="modules card" start="11">
+<li><span class="mod-num tint-teal" aria-hidden="true">11</span><span class="mod-body"><span class="mod-title">Проверка доказательств и работа с агентом</span><span class="mod-summary">Чтение ошибок, поиск sorry и подмена формулировки.</span></span><span class="mod-count">5 уроков</span></li>
+<li><span class="mod-num tint-purple" aria-hidden="true">12</span><span class="mod-body"><span class="mod-title">Lean на практике</span><span class="mod-summary">Где доказательства окупаются в программах и как Claude и Codex работают с Lean.</span></span><span class="mod-count">5 уроков</span></li>
+<li><span class="mod-num tint-green" aria-hidden="true">13</span><span class="mod-body"><span class="mod-title">Lean и ИИ</span><span class="mod-summary">Как системы ИИ ищут доказательства в Lean и учатся на его проверках, почему так важно ядро и как читать их результаты, их бенчмарки и написанный ими код.</span></span><span class="mod-count">10 уроков</span></li>
+</ol></div>
+</div>
+</div>
+</div>
+</section>
+<section id="labs" class="section" aria-labelledby="labs-title">
+<div class="container">
+<h2 id="labs-title">Почему тестов недостаточно</h2>
+<p class="intro">Двенадцать интерактивных лабораторий. В каждой — короткая история, симуляция ошибочной и исправленной версии и проверки Lean, которые можно запустить.</p>
+<ul class="labs">
+<li class="lab tint-blue"><p class="label">Лаборатория 1 · 6 мин</p><h3>Тесты и доказательство</h3><p class="lab-value small">1 / 86 400</p><p class="lab-sub">Часы, которые ошибаются одну секунду в сутки</p></li>
+<li class="lab tint-red"><p class="label">Лаборатория 2 · 6 мин</p><h3>Середина, которая переполняется</h3><p class="lab-value">97</p><p class="lab-sub">Двоичный поиск, 8-битные числа и ошибка из стандартной библиотеки Java</p></li>
+<li class="lab tint-green"><p class="label">Лаборатория 3 · 5 мин</p><h3>Деньги из воздуха</h3><p class="lab-value">+30</p><p class="lab-sub">Переводы, которые должны сохранять общую сумму</p></li>
+<li class="lab tint-teal"><p class="label">Лаборатория 4 · 5 мин</p><h3>Два зелёных сигнала</h3><p class="lab-value">1 / 36</p><p class="lab-sub">Перекрёсток, два контроллера и редкое состояние гонки</p></li>
+<li class="lab tint-indigo"><p class="label">Лаборатория 5 · 6 мин</p><h3>Запрет сильнее</h3><p class="lab-value">80 / 120</p><p class="lab-sub">Правила доступа и порядок, от которого ничего не должно зависеть</p></li>
+<li class="lab tint-purple"><p class="label">Лаборатория 6 · 6 мин</p><h3>x / x = 1?</h3><p class="lab-value">0 / 0 = 0</p><p class="lab-sub">Правила переписывания, которые не должны менять ответ</p></li>
+<li class="lab tint-pink"><p class="label">Лаборатория 7 · 6 мин</p><h3>Отсортировано — ещё не верно</h3><p class="lab-value">10 → 6</p><p class="lab-sub">Сортировка теряет повторы и проходит половину спецификации</p></li>
+<li class="lab tint-orange"><p class="label">Лаборатория 8 · 5 мин</p><h3>Написать, проверить, повторить</h3><p class="lab-value">4 → 1</p><p class="lab-sub">Claude или Codex пишет доказательство, Lean решает, вы читаете формулировку</p></li>
+<li class="lab tint-purple"><p class="label">Лаборатория 9 · 5 мин</p><h3>Два похожих закона</h3><p class="lab-value">6 / 8</p><p class="lab-sub">Таблица истинности проверяет каждую строку, а несколько строк, выбранных вручную, могут пропустить важные</p></li>
+<li class="lab tint-orange"><p class="label">Лаборатория 10 · 5 мин</p><h3>Ключей больше, чем ячеек</h3><p class="lab-value small">134 217 728</p><p class="lab-sub">Почему коллизия будет при любом хеше и в любом прогоне</p></li>
+<li class="lab tint-green"><p class="label">Лаборатория 11 · 5 мин</p><h3>Цикл, который не кончается</h3><p class="lab-value">6 → 8</p><p class="lab-sub">Почему Lean требует причину, по которой рекурсивная функция остановится</p></li>
+<li class="lab tint-indigo"><p class="label">Лаборатория 12 · 6 мин</p><h3>Как ИИ ищет доказательство</h3><p class="lab-value">1</p><p class="lab-sub">Модель предлагает ходы, Lean проверяет каждый, а формулировку читаете вы</p></li>
+</ul>
+</div>
+</section>
+<section id="mathlib" class="section" aria-labelledby="mathlib-title">
+<div class="container mathlib-grid">
+<div class="mathlib-text">
+<h2 id="mathlib-title">Основы Mathlib на вашем устройстве</h2>
+<p class="lead">Загрузка по желанию: с ней iPhone или iPad проверяет файлы с импортом Mathlib. Её можно взять в Playground → «Библиотеки», когда понадобится; самому курсу она не нужна.</p>
+<ul class="facts">
+<li><strong>Объём.</strong> 418,5 МБ загрузки, около 2,4 ГБ на устройстве. Лучше загружать через Wi-Fi.</li>
+<li><strong>Тактики.</strong> <code>ring</code>, <code>linarith</code>, <code>norm_num</code>, <code>positivity</code>, <code>field_simp</code>, <code>gcongr</code> и другие.</li>
+<li><strong>Числа.</strong> ℕ, ℤ, ℚ, ℝ, ℂ и <code>ZMod n</code>.</li>
+<li><strong>А ещё.</strong> Простые числа, делители, факториалы и биномиальные коэффициенты, конечные суммы, множества, порядки, группы и перестановки, простые графы.</li>
+<li><strong>Чего нет.</strong> Топологии и анализа. Приложение скажет, если файлу нужен модуль, которого в основах нет.</li>
+</ul>
+<p class="footnote">Mathlib — библиотека математики для Lean. Её пишет сообщество Mathlib, а распространяется она по лицензии Apache 2.0. Lean Playground собирает основы Mathlib из открытого исходного кода; сообщество Mathlib их не создавало и не одобряло.</p>
+</div>
+<figure class="code-figure">
+<div class="code-card">
+<div class="code-head"><span class="file">Ring.lean</span><span class="proved"><span aria-hidden="true">✓ </span>Доказано</span></div>
+<pre tabindex="0" role="region" aria-label="Ring.lean"><code><span class="syn-keyword">import</span> Mathlib.Tactic.Ring
+<span class="syn-keyword">import</span> Mathlib.Tactic.Linarith
+<span class="syn-keyword">import</span> Mathlib.Data.Real.Basic
+
+<span class="syn-comment">-- ring раскрывает скобки</span>
+<span class="syn-keyword">example</span> (a b : ℝ) :
+    (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := <span class="syn-keyword">by</span>
+  ring
+
+<span class="syn-comment">-- linarith сводит неравенства</span>
+<span class="syn-keyword">example</span> (x y : ℝ) (h₁ : x &lt; y) (h₂ : 0 &lt; x) :
+    0 &lt; y := <span class="syn-keyword">by</span>
+  <span class="syn-tactic">linarith</span>
+</code></pre>
+</div>
+<figcaption class="footnote">Проверено на устройстве с основами Mathlib.</figcaption>
+</figure>
+</div>
+</section>
+<section id="privacy" class="section" aria-labelledby="privacy-title">
+<div class="container">
+<h2 id="privacy-title">Одна покупка. Без аккаунта.</h2>
+<ul class="privacy-grid">
+<li class="card"><h3>Без аккаунта</h3><p>Регистрироваться не нужно: откройте приложение и начинайте.</p></li>
+<li class="card"><h3>Без рекламы и отслеживания</h3><p>И без аналитики. Мы не получаем ваши файлы, доказательства и прогресс.</p></li>
+<li class="card"><h3>В сети — только по вашей просьбе</h3><p>За пакетами курса, основами Mathlib и импортом из GitHub. Всё остальное работает без сети.</p></li>
+<li class="card"><h3>Всё включено</h3><p>Одна покупка для iPhone и iPad: все уроки, колоды, лаборатории и пакеты курса. Без подписки и встроенных покупок.</p></li>
+</ul>
+<p class="privacy-more"><a href="privacy/">Политика конфиденциальности</a></p>
+</div>
+</section>
+<section id="faq" class="section" aria-labelledby="faq-title">
+<div class="container">
+<h2 id="faq-title">Вопросы</h2>
+<div class="faq">
+<details><summary><h3>Можно ли изучать Lean 4 на iPhone или iPad?</h3></summary><p>Да. В Lean Playground 80 уроков в 13 модулях, 254 карточки и 12 лабораторий, а сам Lean 4 работает внутри приложения. Каждый пример, упражнение и ваш файл проверяет на устройстве настоящий Lean, а не имитация.</p></details>
+<details><summary><h3>Работает ли приложение без интернета?</h3></summary><p>Да. Lean работает на устройстве, аккаунта нет. Модули 1 и 2 встроены в приложение; остальные модули и, если нужно, основы Mathlib скачиваются один раз из открытых файлов на GitHub и дальше работают без сети.</p></details>
+<details><summary><h3>Есть ли в приложении Mathlib?</h3></summary><p>Есть основы Mathlib — загрузка по желанию: 418,5 МБ, около 2,4 ГБ на устройстве. В них повседневная часть Mathlib: тактики ring, linarith, norm_num, positivity, field_simp и gcongr; ℕ, ℤ, ℚ, ℝ, ℂ и ZMod n; простые числа, делители, конечные суммы, множества, порядки, группы и простые графы. Это не весь Mathlib: топологии и анализа нет, и приложение скажет, если файлу нужен модуль, которого в основах нет. Самому курсу Mathlib не нужен.</p></details>
+<details><summary><h3>Нужно ли сначала знать программирование или высшую математику?</h3></summary><p>Нет. Первый модуль начинается с #eval и типов, второй учит читать цель и доказывать касаниями. При первом запуске вы выбираете путь — «Я программирую» или «Я изучаю математику», — и «Учёба» подскажет, с чего начать.</p></details>
+<details><summary><h3>Можно ли работать со своими файлами и проектами с GitHub?</h3></summary><p>Да. Создавайте файлы .lean и проекты в Playground, импортируйте из GitHub открытый репозиторий, папку, файл или gist (до 1000 файлов .lean и 40 МБ) и делитесь файлом .lean или проектом в архиве .zip. Каждый файл проверяется отдельно: импорт ваших файлов друг из друга пока не поддерживается, а файлы, которым нужны другие пакеты, кроме основ Mathlib, помечены.</p></details>
+<details><summary><h3>Сколько стоит? Есть ли подписка?</h3></summary><p>Одна покупка для iPhone и iPad; цену в вашей валюте показывает App Store (в США — 4,99 $). Все уроки, колоды, лаборатории и пакеты курса включены. Без подписки, встроенных покупок и рекламы.</p></details>
+<details><summary><h3>На каких устройствах оно работает?</h3></summary><p>На iPhone и iPad с iOS 18 и новее. Для установки основ Mathlib нужно около 2,8 ГБ свободного места.</p></details>
+<details><summary><h3>Это официальное приложение Lean?</h3></summary><p>Нет. Это независимое приложение Serhii Ziborov; его не создавали и не одобряли Lean FRO и сообщество Mathlib. Lean 4 и Mathlib — открытые проекты с лицензией Apache 2.0, их лицензии перечислены в приложении: «О приложении и лицензии» → «Лицензии».</p></details>
+</div>
+</div>
+</section>
+<section class="section closing" aria-labelledby="closing-title">
+<div class="container">
+<h2 id="closing-title">Начните с первой теоремы</h2>
+<a class="badge-link" href="https://apps.apple.com/app/id6838886059" aria-describedby="closing-soon"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/badges/appstore-white-ru.svg"><img src="../assets/badges/appstore-black-ru.svg" width="162" height="54" alt="Загрузите в App Store"></picture></a>
+<p class="note" id="closing-soon">Скоро в App Store.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p class="footer-links">© 2026 Serhii Ziborov<span aria-hidden="true"> · </span><a href="privacy/">Политика конфиденциальности</a><span aria-hidden="true"> · </span><a href="terms/">Условия использования</a><span aria-hidden="true"> · </span><a href="support/">Поддержка</a><span aria-hidden="true"> · </span><a href="https://apps.apple.com/app/id6838886059">App Store</a><span aria-hidden="true"> · </span><a href="../" hreflang="en" lang="en">English</a></p>
+<p>Lean Playground — независимое приложение. Его не создавали и не одобряли Lean FRO и сообщество Mathlib.<br>Lean 4 и Mathlib — открытые проекты с лицензией Apache 2.0.</p>
+<p>Apple, логотип Apple, iPhone и iPad — товарные знаки Apple Inc., зарегистрированные в США и других странах и регионах. App Store — знак обслуживания Apple Inc.</p>
+</div>
+</footer>
+</body>
+</html>

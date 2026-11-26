@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sergii-ziborov.github.io/lean-playground-site/sitemap.xml
