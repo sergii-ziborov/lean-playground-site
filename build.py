@@ -27,7 +27,7 @@ YEAR = "2026"
 BASE_PATH = urllib.parse.urlparse(BASE_URL).path  # root-relative prefix, used only by 404.html
 
 # Numbers printed in the copy. The build fails if the data counts something else (site.md §1.1).
-EXPECTED = dict(lessons=80, modules=13, cards=254, decks=14, labs=12)
+EXPECTED = dict(lessons=88, modules=14, cards=266, decks=15, labs=12)
 SIZES = {
     "en": dict(download="418.5 MB", ondevice="about 2.4 GB", needed="about 2.8 GB"),
     "ru": dict(download="418,5 МБ", ondevice="около 2,4 ГБ", needed="около 2,8 ГБ"),
@@ -39,7 +39,7 @@ GROUPS = (  # course groups by module number (site.md §3.4); a module outside t
     (("Foundations", "Основы"), (1, 2, 3, 4, 5)),
     (("Logic and mathematics", "Логика и математика"), (6, 7, 8)),
     (("Programs", "Программы"), (9, 10)),
-    (("Lean at work", "Lean в работе"), (11, 12, 13)),
+    (("Lean at work", "Lean в работе"), (11, 12, 13, 14)),
 )
 MODULE_TINTS = ("blue", "indigo", "teal", "purple", "green", "orange", "pink", "red")  # 9 blue, 10 indigo … 13 green
 LEGAL_PAGES = ("privacy", "terms", "support")
@@ -64,26 +64,26 @@ T = {
                "countries and regions. App Store is a service mark of Apple Inc.",
     og_alt="Lean Playground: Learn Lean 4 on iPhone and iPad, with the Steps editor on an iPhone",
     title="Lean Playground — Learn Lean 4 on iPhone and iPad",
-    description="Learn Lean 4 with 80 lessons, 254 flashcards and 12 labs. Prove by tapping or in code; Lean runs on "
+    description="Learn Lean 4 with 88 lessons, 266 flashcards and 12 labs. Prove by tapping or in code; Lean runs on "
                 "your iPhone or iPad, offline. Optional Mathlib basics.",
     eyebrow="Lean 4 on iPhone and iPad",
     h1="Learn Lean 4 by proving.",
-    lead="80 lessons, 254 flashcards and 12 labs, with Lean itself running on your iPhone or iPad. Tap the goal to take "
+    lead="88 lessons, 266 flashcards and 12 labs, with Lean itself running on your iPhone or iPad. Tap the goal to take "
          "the next step, or write the code yourself: Lean checks every step on the device, even offline.",
     badge_alt="Download on the App Store",
     soon="Coming soon to the App Store.",
     price=f"One purchase for iPhone and iPad: US ${PRICE} or the local price. iOS 18 or later.",
     see_course="See the course",
-    chips=("80 lessons · 13 modules", "254 flashcards", "12 labs", "Runs offline", "No account, no ads"),
+    chips=("88 lessons · 14 modules", "266 flashcards", "12 labs", "Runs offline", "No account, no ads"),
     device_alt="The Steps editor on iPhone, proving that P ∧ Q implies Q ∧ P.",
     screens_h="Inside the app", strip_label="Screenshots",
     shots=(
         "Learn Lean 4 by proving: the Steps editor splits the goal Q ∧ P into two goals after one tap.",
-        "80 lessons, 13 modules: a lesson on induction with a diagram of the base case and the step.",
+        "88 lessons, 14 modules: a lesson on induction with a diagram of the base case and the step.",
         "Why a proof beats a test: the Labs tab with the first lab cards, Tests vs proof, The midpoint that overflows "
         "and Money from nowhere.",
         "Mathlib basics, offline: a file using ring and linarith on real numbers, marked Proved.",
-        "254 flashcards: the back of a card with its meaning, an example and the Know and Don't know buttons.",
+        "266 flashcards: the back of a card with its meaning, an example and the Know and Don't know buttons.",
         "Your own Lean projects: Playground with projects, files and Mathlib basics installed.",
     ),
     features_h="What you can do",
@@ -94,14 +94,14 @@ T = {
          "input. Errors come with a plain explanation, and Run shows every `#eval` and `#check`."),
         ("⊢ Q ∧ P", "Lessons that explain", "Every lesson has examples you can run, pictures of the proof state, a "
          "typical mistake with its fix, a short quiz and a summary."),
-        ("rfl", "Flashcards that come back", "254 cards in 14 decks, one of them on Lean's error messages. Flip, swipe "
+        ("rfl", "Flashcards that come back", "266 cards in 15 decks, one of them on Lean's error messages. Flip, swipe "
          "right if you know it, left if you don't; spaced review brings back what you forget."),
         ("Logic.zip", "Your projects", "Keep .lean files in projects. Import a public repository, folder, file or gist "
          "from GitHub, and share a project as .zip."),
         ("⌘R", "Side by side on iPad", "On iPad the code and the proof state sit next to each other, and lessons keep "
          "the exercise beside the text. With a keyboard, ⌘R runs the file."),
     ),
-    course_h="80 lessons in 13 modules",
+    course_h="88 lessons in 14 modules",
     course_intro="From your first `#eval` to proofs about programs. Modules 1 and 2 come with the app; the others "
                  "download once when you open them, and all of them are included.",
     labs_h="Why a proof beats a test",
@@ -138,7 +138,7 @@ T = {
     faq_h="Questions",
     faq=(
         ("Can I learn Lean 4 on iPhone or iPad?",
-         "Yes. Lean Playground has 80 lessons in 13 modules, 254 flashcards and 12 labs, and Lean 4 itself runs inside "
+         "Yes. Lean Playground has 88 lessons in 14 modules, 266 flashcards and 12 labs, and Lean 4 itself runs inside "
          "the app. Every example, exercise and file you write is checked on the device by Lean, not by a simulation."),
         ("Does it work offline?",
          "Yes. Lean runs on your device, and there is no account. Modules 1 and 2 come with the app; the other modules, "
@@ -232,27 +232,27 @@ T = {
                "странах и регионах. App Store — знак обслуживания Apple Inc.",
     og_alt="Lean Playground: Lean 4 на iPhone и iPad, редактор «Шаги» на iPhone",
     title="Lean Playground — изучайте Lean 4 на iPhone и iPad",
-    description="Lean 4 на iPhone и iPad: 80 уроков, 254 карточки и 12 лабораторий. Доказывайте касаниями или кодом — "
+    description="Lean 4 на iPhone и iPad: 88 уроков, 266 карточек и 12 лабораторий. Доказывайте касаниями или кодом — "
                 "Lean работает на устройстве без сети. Основы Mathlib.",
     eyebrow="Lean 4 на iPhone и iPad",
     h1="Учите Lean 4 на доказательствах.",
-    lead="80 уроков, 254 карточки и 12 лабораторий — и сам Lean, который работает на вашем iPhone или iPad. Коснитесь "
+    lead="88 уроков, 266 карточек и 12 лабораторий — и сам Lean, который работает на вашем iPhone или iPad. Коснитесь "
          "цели, чтобы сделать следующий шаг, или напишите код сами: Lean проверит каждый шаг прямо на устройстве, даже "
          "без сети.",
     badge_alt="Загрузите в App Store",
     soon="Скоро в App Store.",
     price="Одна покупка для iPhone и iPad — цену в вашей валюте покажет App Store. iOS 18 и новее.",
     see_course="Посмотреть курс",
-    chips=("80 уроков · 13 модулей", "254 карточки", "12 лабораторий", "Работает без сети", "Без аккаунта и рекламы"),
+    chips=("88 уроков · 14 модулей", "266 карточек", "12 лабораторий", "Работает без сети", "Без аккаунта и рекламы"),
     device_alt="Редактор «Шаги» на iPhone: доказательство того, что из P ∧ Q следует Q ∧ P.",
     screens_h="Внутри приложения", strip_label="Снимки экрана",
     shots=(
         "Доказывайте касаниями: редактор «Шаги» после одного касания делит цель Q ∧ P на две.",
-        "80 уроков, 13 модулей: урок об индукции со схемой базы и шага.",
+        "88 уроков, 14 модулей: урок об индукции со схемой базы и шага.",
         "Почему тестов недостаточно: вкладка «Лаборатории» с первыми карточками — «Тесты и доказательство», "
         "«Середина, которая переполняется», «Деньги из воздуха».",
         "Основы Mathlib без сети: файл с ring и linarith на вещественных числах, отмеченный «Доказано».",
-        "254 карточки: обратная сторона карточки со значением, примером и кнопками «Знаю» и «Не знаю».",
+        "266 карточек: обратная сторона карточки со значением, примером и кнопками «Знаю» и «Не знаю».",
         "Ваши проекты на Lean: Playground с проектами, файлами и установленными основами Mathlib.",
     ),
     features_h="Что можно делать",
@@ -264,7 +264,7 @@ T = {
          "каждой ошибки — понятное объяснение, а «Запуск» показывает результаты `#eval` и `#check`."),
         ("⊢ Q ∧ P", "Уроки, которые объясняют", "В каждом уроке — примеры, которые можно запустить, картинки состояния "
          "доказательства, типичная ошибка с исправлением, мини-тест и итог."),
-        ("rfl", "Карточки, которые возвращаются", "254 карточки в 14 колодах, одна из них — о сообщениях об ошибках "
+        ("rfl", "Карточки, которые возвращаются", "266 карточек в 15 колодах, одна из них — о сообщениях об ошибках "
          "Lean. Переверните, свайп вправо — знаю, влево — не знаю; интервальное повторение вернёт то, что "
          "забывается."),
         ("Logic.zip", "Ваши проекты", "Храните файлы .lean в проектах. Импортируйте из GitHub открытый репозиторий, "
@@ -272,7 +272,7 @@ T = {
         ("⌘R", "На iPad — рядом", "На iPad код и состояние доказательства видны рядом, а в уроках упражнение стоит рядом "
          "с текстом. С клавиатурой файл запускается по ⌘R."),
     ),
-    course_h="80 уроков в 13 модулях",
+    course_h="88 уроков в 14 модулях",
     course_intro="От первого `#eval` до доказательств о программах. Модули 1 и 2 уже в приложении, остальные "
                  "скачиваются один раз, когда вы их откроете, и все они входят в покупку.",
     labs_h="Почему тестов недостаточно",
@@ -309,7 +309,7 @@ T = {
     faq_h="Вопросы",
     faq=(
         ("Можно ли изучать Lean 4 на iPhone или iPad?",
-         "Да. В Lean Playground 80 уроков в 13 модулях, 254 карточки и 12 лабораторий, а сам Lean 4 работает внутри "
+         "Да. В Lean Playground 88 уроков в 14 модулях, 266 карточек и 12 лабораторий, а сам Lean 4 работает внутри "
          "приложения. Каждый пример, упражнение и ваш файл проверяет на устройстве настоящий Lean, а не имитация."),
         ("Работает ли приложение без интернета?",
          "Да. Lean работает на устройстве, аккаунта нет. Модули 1 и 2 встроены в приложение; остальные модули и, если "
