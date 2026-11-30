@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+<title>Lab: page_size in Rust and in Lean — Lean Playground</title>
+<meta name="description" content="A Rust function caps a page size at 100. Pick one of two implementations and see which properties Lean proves for a hand-written model of it.">
+<link rel="canonical" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/">
+<link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/">
+<link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/labs/page-size/">
+<link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lean Playground">
+<meta property="og:title" content="Lab: page_size in Rust and in Lean — Lean Playground">
+<meta property="og:description" content="A Rust function caps a page size at 100. Pick one of two implementations and see which properties Lean proves for a hand-written model of it.">
+<meta property="og:url" content="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/">
+<meta property="og:image" content="https://sergii-ziborov.github.io/lean-playground-site/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lean Playground: Learn Lean 4 on iPhone and iPad, with the Steps editor on an iPhone">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab: page_size in Rust and in Lean — Lean Playground">
+<meta name="twitter:description" content="A Rust function caps a page size at 100. Pick one of two implementations and see which properties Lean proves for a hand-written model of it.">
+<meta name="twitter:image" content="https://sergii-ziborov.github.io/lean-playground-site/assets/og-en.png">
+<meta name="twitter:image:alt" content="Lean Playground: Learn Lean 4 on iPhone and iPad, with the Steps editor on an iPhone">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css?v=143a6201">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../../"><img src="../../assets/icon-64.png" width="32" height="32" alt="">Lean Playground</a>
+<nav class="site-nav" aria-label="Sections"><ul><li><a href="../../#features">Features</a></li><li><a href="../../#course">Course</a></li><li><a href="../../#labs">Labs</a></li><li><a href="../../#mathlib">Mathlib</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+<a class="lang-switch" href="../../ru/labs/page-size/" hreflang="ru" lang="ru">Русский</a>
+</div>
+</header>
+<main id="main" class="container sub-page lab-page">
+<section class="lab-hero" aria-labelledby="lab-title">
+<p class="eyebrow">Lab · Rust · 3 min</p>
+<h1 id="lab-title">The page size limiter</h1>
+<p class="lab-hero-value"><span aria-hidden="true">1 → 0</span><span class="vh">requested 1 gives 0</span></p>
+<p class="lab-hero-label">With requested = 1, an implementation that always returns 0 gives 0. It never goes over 100, so only the second property catches it.</p>
+<ul class="lab-tiles"><li><span class="tile-v">2</span><span class="tile-l">implementations</span></li><li><span class="tile-v">2</span><span class="tile-l">properties</span></li><li><span class="tile-v">1</span><span class="tile-l">counterexample</span></li></ul>
+</section>
+<div class="lab-story"><p>An API returns at most 100 items per page. The Rust function <code>page_size</code> takes the number a client asked for and caps it at 100.</p><p>Two properties say what “caps it” means. Pick an implementation and see which of them hold.</p></div>
+<section class="lab-frame l2" aria-labelledby="frame-title">
+<div class="frame-head"><h2 id="frame-title" class="label">Experiment</h2><p class="footnote">Results prepared with Lean</p></div>
+<fieldset class="picker"><legend>Implementation</legend><div class="radio-cards"><label class="radio-card"><input type="radio" name="impl" id="impl-min" value="min" checked><span class="rc-text"><span class="rc-name">Capped at 100</span><code class="rc-code">requested.min(100)</code></span></label><label class="radio-card"><input type="radio" name="impl" id="impl-zero" value="zero"><span class="rc-text"><span class="rc-name">Always 0</span><code class="rc-code">0</code></span></label></div></fieldset>
+<div class="callout"><p class="label">What Lean checked</p><p>Lean did not read the Rust code. It checked a Lean model of <code>page_size</code>, written by hand to match it. If the model and the Rust differ, these results say nothing about the Rust.</p><p>Rust's <code>u32</code> is modelled as <code>Nat</code>, a natural number. Each property is checked for every natural number, which covers every <code>u32</code> value.</p></div>
+<div class="impl" data-impl="min">
+<h3 class="impl-title">Results for Capped at 100</h3>
+<div class="code-pair"><figure class="code-card code-fig"><figcaption class="code-head"><span class="file">src/pagination.rs</span><span class="tag tag-rust">Rust source</span></figcaption><pre tabindex="0" aria-label="src/pagination.rs, Rust source"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">pub</span> <span class="syn-keyword">fn</span> page_size(requested: u32) -&gt; u32 {</span><span class="ln"><span class="gut" aria-hidden="true">2</span>    requested.min(100)</span><span class="ln"><span class="gut" aria-hidden="true">3</span>}</span></code></pre></figure><figure class="code-card code-fig"><figcaption class="code-head"><span class="file">PageSize.lean</span><span class="tag tag-lean">Lean model, written by hand</span></figcaption><pre tabindex="0" aria-label="PageSize.lean, Lean model, written by hand"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">def</span> pageSize (requested : Nat) : Nat :=</span><span class="ln"><span class="gut" aria-hidden="true">2</span>  min requested 100</span></code></pre></figure></div>
+<h4 class="label props-label">Properties</h4>
+<div class="props"><details class="prop"><summary><span class="vdisc vdisc-ok" aria-hidden="true">✓</span><span class="prop-text">The result is never more than 100.</span><span class="vpill vpill-ok">Holds</span></summary><div class="prop-body"><pre class="lean-block" tabindex="0" aria-label="Lean: never_over"><code><span class="syn-keyword">theorem</span> never_over (r : Nat) : pageSize r <span class="syn-symbol">≤</span> 100 := <span class="syn-keyword">by</span>
+  <span class="syn-tactic">unfold</span> pageSize; <span class="syn-tactic">omega</span></code></pre><div class="verdict verdict-ok"><svg class="i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><p><strong>Lean proved it for every request.</strong><span class="verdict-why"><code>min r 100</code> is never more than 100.</span></p></div></div></details><details class="prop"><summary><span class="vdisc vdisc-ok" aria-hidden="true">✓</span><span class="prop-text">If the request is at most 100, the result equals the request.</span><span class="vpill vpill-ok">Holds</span></summary><div class="prop-body"><pre class="lean-block" tabindex="0" aria-label="Lean: keeps_small"><code><span class="syn-keyword">theorem</span> keeps_small (r : Nat) (h : r <span class="syn-symbol">≤</span> 100) : pageSize r = r := <span class="syn-keyword">by</span>
+  <span class="syn-tactic">unfold</span> pageSize; <span class="syn-tactic">omega</span></code></pre><div class="verdict verdict-ok"><svg class="i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><p><strong>Lean proved it for every request.</strong><span class="verdict-why">If <code>r ≤ 100</code>, then <code>min r 100 = r</code>.</span></p></div></div></details></div>
+</div>
+<div class="impl" data-impl="zero">
+<h3 class="impl-title">Results for Always 0</h3>
+<div class="code-pair"><figure class="code-card code-fig"><figcaption class="code-head"><span class="file">src/pagination.rs</span><span class="tag tag-rust">Rust source</span></figcaption><pre tabindex="0" aria-label="src/pagination.rs, Rust source"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">pub</span> <span class="syn-keyword">fn</span> page_size(requested: u32) -&gt; u32 {</span><span class="ln ln-err"><span class="gut" aria-hidden="true">✕</span>    0<span class="vh">, line 2, used by the counterexample</span></span><span class="ln"><span class="gut" aria-hidden="true">3</span>}</span></code></pre></figure><figure class="code-card code-fig"><figcaption class="code-head"><span class="file">PageSize.lean</span><span class="tag tag-lean">Lean model, written by hand</span></figcaption><pre tabindex="0" aria-label="PageSize.lean, Lean model, written by hand"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">def</span> pageSize (requested : Nat) : Nat :=</span><span class="ln"><span class="gut" aria-hidden="true">2</span>  0</span></code></pre></figure></div>
+<h4 class="label props-label">Properties</h4>
+<div class="props"><details class="prop"><summary><span class="vdisc vdisc-ok" aria-hidden="true">✓</span><span class="prop-text">The result is never more than 100.</span><span class="vpill vpill-ok">Holds</span></summary><div class="prop-body"><pre class="lean-block" tabindex="0" aria-label="Lean: never_over"><code><span class="syn-keyword">theorem</span> never_over (r : Nat) : pageSize r <span class="syn-symbol">≤</span> 100 := <span class="syn-keyword">by</span>
+  <span class="syn-tactic">unfold</span> pageSize; <span class="syn-tactic">omega</span></code></pre><div class="verdict verdict-ok"><svg class="i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><p><strong>Lean proved it for every request.</strong><span class="verdict-why">0 is never more than 100, so this implementation passes too.</span></p></div></div></details><details class="prop" open><summary><span class="vdisc vdisc-bad" aria-hidden="true">✕</span><span class="prop-text">If the request is at most 100, the result equals the request.</span><span class="vpill vpill-bad">Fails</span></summary><div class="prop-body"><pre class="lean-block" tabindex="0" aria-label="Lean: keeps_small"><code><span class="syn-keyword">theorem</span> keeps_small (r : Nat) (h : r <span class="syn-symbol">≤</span> 100) : pageSize r = r
+
+<span class="syn-keyword">example</span> : pageSize 1 <span class="syn-symbol">≠</span> 1 := <span class="syn-keyword">by</span> <span class="syn-tactic">decide</span></code></pre><div class="verdict verdict-bad"><svg class="i-cross" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><p><strong>Fails at requested = 1.</strong><span class="verdict-why">1 is at most 100, so the result should be 1. Lean checked that the model returns 0.</span></p></div><dl class="cx"><div class="cx-box cx-req"><dt class="label">Request</dt><dd>1</dd></div><div class="cx-box cx-exp"><dt class="label">Expected</dt><dd>1</dd></div><div class="cx-box cx-act"><dt class="label">Actual</dt><dd>0</dd></div></dl><div class="cx-src"><p><span class="label">Source line</span> <code>src/pagination.rs:2</code></p><pre class="cx-line"><code>    0</code></pre></div></div></details></div>
+</div>
+</section>
+<p class="footnote lab-prov">Prepared on 30 November 2026 from <code>src/pagination.rs</code> at revision <code>ffdce30ff647</code>, with Lean 4.31.0-nightly-2026-04-02. This page doesn't run Rust or Lean; it shows the saved results.</p>
+<section class="takeaway" aria-labelledby="takeaway-title"><h2 id="takeaway-title" class="label">Takeaway</h2><p>The first property alone lets a function that always returns 0 pass. The second one rules it out: together they say what “caps at 100” means.</p></section>
+<div class="app-line lab-app"><p>In the app, the lessons “Where a test ends” and “The page size limiter” write this function in Lean and prove it step by step.</p><a class="badge-link badge-40" href="https://apps.apple.com/app/id6838886059" aria-describedby="soon-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/appstore-white-en.svg"><img src="../../assets/badges/appstore-black-en.svg" width="120" height="40" alt="Download on the App Store"></picture></a><p class="note" id="soon-lab">Coming soon to the App Store.</p></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p class="footer-links">© 2026 Serhii Ziborov<span aria-hidden="true"> · </span><a href="../../privacy/">Privacy Policy</a><span aria-hidden="true"> · </span><a href="../../terms/">Terms of Use</a><span aria-hidden="true"> · </span><a href="../../support/">Support</a><span aria-hidden="true"> · </span><a href="https://apps.apple.com/app/id6838886059">App Store</a><span aria-hidden="true"> · </span><a href="../../ru/labs/page-size/" hreflang="ru" lang="ru">Русский</a></p>
+<p>Lean Playground is an independent app. It is not made or endorsed by the Lean FRO or the Mathlib community.<br>Lean 4 and Mathlib are open source under the Apache License 2.0.</p>
+<p>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</div>
+</footer>
+</body>
+</html>

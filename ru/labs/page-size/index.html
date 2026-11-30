@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+<title>Лаборатория: page_size на Rust и Lean — Lean Playground</title>
+<meta name="description" content="Функция на Rust ограничивает размер страницы числом 100. Выберите одну из двух реализаций и посмотрите, какие свойства Lean доказал для её модели.">
+<link rel="canonical" href="https://sergii-ziborov.github.io/lean-playground-site/ru/labs/page-size/">
+<link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/">
+<link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/labs/page-size/">
+<link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lean Playground">
+<meta property="og:title" content="Лаборатория: page_size на Rust и Lean — Lean Playground">
+<meta property="og:description" content="Функция на Rust ограничивает размер страницы числом 100. Выберите одну из двух реализаций и посмотрите, какие свойства Lean доказал для её модели.">
+<meta property="og:url" content="https://sergii-ziborov.github.io/lean-playground-site/ru/labs/page-size/">
+<meta property="og:image" content="https://sergii-ziborov.github.io/lean-playground-site/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lean Playground: Lean 4 на iPhone и iPad, редактор «Шаги» на iPhone">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Лаборатория: page_size на Rust и Lean — Lean Playground">
+<meta name="twitter:description" content="Функция на Rust ограничивает размер страницы числом 100. Выберите одну из двух реализаций и посмотрите, какие свойства Lean доказал для её модели.">
+<meta name="twitter:image" content="https://sergii-ziborov.github.io/lean-playground-site/assets/og-ru.png">
+<meta name="twitter:image:alt" content="Lean Playground: Lean 4 на iPhone и iPad, редактор «Шаги» на iPhone">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/icon-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/icon-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/site.css?v=143a6201">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../../"><img src="../../../assets/icon-64.png" width="32" height="32" alt="">Lean Playground</a>
+<nav class="site-nav" aria-label="Разделы"><ul><li><a href="../../#features">Возможности</a></li><li><a href="../../#course">Курс</a></li><li><a href="../../#labs">Лаборатории</a></li><li><a href="../../#mathlib">Mathlib</a></li><li><a href="../../#faq">Вопросы</a></li></ul></nav>
+<a class="lang-switch" href="../../../labs/page-size/" hreflang="en" lang="en">English</a>
+</div>
+</header>
+<main id="main" class="container sub-page lab-page">
+<section class="lab-hero" aria-labelledby="lab-title">
+<p class="eyebrow">Лаборатория · Rust · 3 мин</p>
+<h1 id="lab-title">Ограничитель размера страницы</h1>
+<p class="lab-hero-value"><span aria-hidden="true">1 → 0</span><span class="vh">при requested = 1 получается 0</span></p>
+<p class="lab-hero-label">При requested = 1 реализация, которая всегда возвращает 0, даёт 0. Больше 100 она не возвращает никогда, поэтому её ловит только второе свойство.</p>
+<ul class="lab-tiles"><li><span class="tile-v">2</span><span class="tile-l">реализации</span></li><li><span class="tile-v">2</span><span class="tile-l">свойства</span></li><li><span class="tile-v">1</span><span class="tile-l">контрпример</span></li></ul>
+</section>
+<div class="lab-story"><p>API отдаёт не больше 100 записей на страницу. Функция <code>page_size</code> на Rust берёт число, которое запросил клиент, и ограничивает его сотней.</p><p>Что значит «ограничивает», говорят два свойства. Выберите реализацию и посмотрите, какие из них выполняются.</p></div>
+<section class="lab-frame l2" aria-labelledby="frame-title">
+<div class="frame-head"><h2 id="frame-title" class="label">Опыт</h2><p class="footnote">Результаты получены заранее с Lean</p></div>
+<fieldset class="picker"><legend>Реализация</legend><div class="radio-cards"><label class="radio-card"><input type="radio" name="impl" id="impl-min" value="min" checked><span class="rc-text"><span class="rc-name">С ограничением</span><code class="rc-code">requested.min(100)</code></span></label><label class="radio-card"><input type="radio" name="impl" id="impl-zero" value="zero"><span class="rc-text"><span class="rc-name">Всегда 0</span><code class="rc-code">0</code></span></label></div></fieldset>
+<div class="callout"><p class="label">Что проверил Lean</p><p>Lean не читал код на Rust. Он проверил модель <code>page_size</code> на Lean, написанную вручную по этому коду. Если модель и код на Rust расходятся, эти результаты ничего не говорят о Rust.</p><p>Тип <code>u32</code> из Rust моделируется типом <code>Nat</code> — натуральным числом. Каждое свойство проверяется для всех натуральных чисел, а значит, и для всех значений <code>u32</code>.</p></div>
+<div class="impl" data-impl="min">
+<h3 class="impl-title">Результаты: С ограничением</h3>
+<div class="code-pair"><figure class="code-card code-fig"><figcaption class="code-head"><span class="file">src/pagination.rs</span><span class="tag tag-rust">Исходный код на Rust</span></figcaption><pre tabindex="0" aria-label="src/pagination.rs, Исходный код на Rust"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">pub</span> <span class="syn-keyword">fn</span> page_size(requested: u32) -&gt; u32 {</span><span class="ln"><span class="gut" aria-hidden="true">2</span>    requested.min(100)</span><span class="ln"><span class="gut" aria-hidden="true">3</span>}</span></code></pre></figure><figure class="code-card code-fig"><figcaption class="code-head"><span class="file">PageSize.lean</span><span class="tag tag-lean">Модель на Lean, написана вручную</span></figcaption><pre tabindex="0" aria-label="PageSize.lean, Модель на Lean, написана вручную"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">def</span> pageSize (requested : Nat) : Nat :=</span><span class="ln"><span class="gut" aria-hidden="true">2</span>  min requested 100</span></code></pre></figure></div>
+<h4 class="label props-label">Свойства</h4>
+<div class="props"><details class="prop"><summary><span class="vdisc vdisc-ok" aria-hidden="true">✓</span><span class="prop-text">Результат никогда не больше 100.</span><span class="vpill vpill-ok">Выполняется</span></summary><div class="prop-body"><pre class="lean-block" tabindex="0" aria-label="Lean: never_over"><code><span class="syn-keyword">theorem</span> never_over (r : Nat) : pageSize r <span class="syn-symbol">≤</span> 100 := <span class="syn-keyword">by</span>
+  <span class="syn-tactic">unfold</span> pageSize; <span class="syn-tactic">omega</span></code></pre><div class="verdict verdict-ok"><svg class="i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><p><strong>Lean доказал это для любого запроса.</strong><span class="verdict-why"><code>min r 100</code> никогда не больше 100.</span></p></div></div></details><details class="prop"><summary><span class="vdisc vdisc-ok" aria-hidden="true">✓</span><span class="prop-text">Если запрос не больше 100, результат равен запросу.</span><span class="vpill vpill-ok">Выполняется</span></summary><div class="prop-body"><pre class="lean-block" tabindex="0" aria-label="Lean: keeps_small"><code><span class="syn-keyword">theorem</span> keeps_small (r : Nat) (h : r <span class="syn-symbol">≤</span> 100) : pageSize r = r := <span class="syn-keyword">by</span>
+  <span class="syn-tactic">unfold</span> pageSize; <span class="syn-tactic">omega</span></code></pre><div class="verdict verdict-ok"><svg class="i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><p><strong>Lean доказал это для любого запроса.</strong><span class="verdict-why">Если <code>r ≤ 100</code>, то <code>min r 100 = r</code>.</span></p></div></div></details></div>
+</div>
+<div class="impl" data-impl="zero">
+<h3 class="impl-title">Результаты: Всегда 0</h3>
+<div class="code-pair"><figure class="code-card code-fig"><figcaption class="code-head"><span class="file">src/pagination.rs</span><span class="tag tag-rust">Исходный код на Rust</span></figcaption><pre tabindex="0" aria-label="src/pagination.rs, Исходный код на Rust"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">pub</span> <span class="syn-keyword">fn</span> page_size(requested: u32) -&gt; u32 {</span><span class="ln ln-err"><span class="gut" aria-hidden="true">✕</span>    0<span class="vh">, строка 2, её использует контрпример</span></span><span class="ln"><span class="gut" aria-hidden="true">3</span>}</span></code></pre></figure><figure class="code-card code-fig"><figcaption class="code-head"><span class="file">PageSize.lean</span><span class="tag tag-lean">Модель на Lean, написана вручную</span></figcaption><pre tabindex="0" aria-label="PageSize.lean, Модель на Lean, написана вручную"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">def</span> pageSize (requested : Nat) : Nat :=</span><span class="ln"><span class="gut" aria-hidden="true">2</span>  0</span></code></pre></figure></div>
+<h4 class="label props-label">Свойства</h4>
+<div class="props"><details class="prop"><summary><span class="vdisc vdisc-ok" aria-hidden="true">✓</span><span class="prop-text">Результат никогда не больше 100.</span><span class="vpill vpill-ok">Выполняется</span></summary><div class="prop-body"><pre class="lean-block" tabindex="0" aria-label="Lean: never_over"><code><span class="syn-keyword">theorem</span> never_over (r : Nat) : pageSize r <span class="syn-symbol">≤</span> 100 := <span class="syn-keyword">by</span>
+  <span class="syn-tactic">unfold</span> pageSize; <span class="syn-tactic">omega</span></code></pre><div class="verdict verdict-ok"><svg class="i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><p><strong>Lean доказал это для любого запроса.</strong><span class="verdict-why">0 никогда не больше 100, поэтому эта реализация тоже проходит.</span></p></div></div></details><details class="prop" open><summary><span class="vdisc vdisc-bad" aria-hidden="true">✕</span><span class="prop-text">Если запрос не больше 100, результат равен запросу.</span><span class="vpill vpill-bad">Не выполняется</span></summary><div class="prop-body"><pre class="lean-block" tabindex="0" aria-label="Lean: keeps_small"><code><span class="syn-keyword">theorem</span> keeps_small (r : Nat) (h : r <span class="syn-symbol">≤</span> 100) : pageSize r = r
+
+<span class="syn-keyword">example</span> : pageSize 1 <span class="syn-symbol">≠</span> 1 := <span class="syn-keyword">by</span> <span class="syn-tactic">decide</span></code></pre><div class="verdict verdict-bad"><svg class="i-cross" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><p><strong>Не выполняется при requested = 1.</strong><span class="verdict-why">1 не больше 100, значит, результат должен быть 1. Lean проверил, что модель возвращает 0.</span></p></div><dl class="cx"><div class="cx-box cx-req"><dt class="label">Запрос</dt><dd>1</dd></div><div class="cx-box cx-exp"><dt class="label">Ожидалось</dt><dd>1</dd></div><div class="cx-box cx-act"><dt class="label">Получено</dt><dd>0</dd></div></dl><div class="cx-src"><p><span class="label">Строка исходного кода</span> <code>src/pagination.rs:2</code></p><pre class="cx-line"><code>    0</code></pre></div></div></details></div>
+</div>
+</section>
+<p class="footnote lab-prov">Подготовлено 30 ноября 2026 г. по <code>src/pagination.rs</code>, ревизия <code>ffdce30ff647</code>, Lean 4.31.0-nightly-2026-04-02. Эта страница не запускает ни Rust, ни Lean — она показывает сохранённые результаты.</p>
+<section class="takeaway" aria-labelledby="takeaway-title"><h2 id="takeaway-title" class="label">Вывод</h2><p>Одно первое свойство пропускает функцию, которая всегда возвращает 0. Второе её отсекает: вместе они и говорят, что значит «ограничить сотней».</p></section>
+<div class="app-line lab-app"><p>В приложении уроки «Где заканчивается тест» и «Ограничитель размера страницы» пишут эту функцию на Lean и шаг за шагом доказывают её свойства.</p><a class="badge-link badge-40" href="https://apps.apple.com/app/id6838886059" aria-describedby="soon-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../assets/badges/appstore-white-ru.svg"><img src="../../../assets/badges/appstore-black-ru.svg" width="120" height="40" alt="Загрузите в App Store"></picture></a><p class="note" id="soon-lab">Скоро в App Store.</p></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p class="footer-links">© 2026 Serhii Ziborov<span aria-hidden="true"> · </span><a href="../../privacy/">Политика конфиденциальности</a><span aria-hidden="true"> · </span><a href="../../terms/">Условия использования</a><span aria-hidden="true"> · </span><a href="../../support/">Поддержка</a><span aria-hidden="true"> · </span><a href="https://apps.apple.com/app/id6838886059">App Store</a><span aria-hidden="true"> · </span><a href="../../../labs/page-size/" hreflang="en" lang="en">English</a></p>
+<p>Lean Playground — независимое приложение. Его не создавали и не одобряли Lean FRO и сообщество Mathlib.<br>Lean 4 и Mathlib — открытые проекты с лицензией Apache 2.0.</p>
+<p>Apple, логотип Apple, iPhone и iPad — товарные знаки Apple Inc., зарегистрированные в США и других странах и регионах. App Store — знак обслуживания Apple Inc.</p>
+</div>
+</footer>
+</body>
+</html>

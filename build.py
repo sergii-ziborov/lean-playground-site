@@ -6,6 +6,8 @@
 
 LP_SITE_BASE overrides BASE_URL, LP_APP_REPO the app repository. Python 3 standard library only.
 Images come from the app repository's `scripts/store/frame.py --site OUT` (site.md §8.3).
+The walkthrough and the lab (site-walkthrough.md) are built from learn/swap/walk.json, ru/learn/swap/walk.json and
+labs/page-size/lab.json, which the app repository's `scripts/web/build_web_data.py` writes from Lean's answers.
 """
 import collections, datetime, hashlib, html, json, math, os, pathlib, re, struct, sys, urllib.parse, zlib
 
@@ -41,6 +43,8 @@ GROUPS = (  # course groups by module number (site.md §3.4); a module outside t
 )
 MODULE_TINTS = ("blue", "indigo", "teal", "purple", "green", "orange", "pink", "red")  # 9 blue, 10 indigo … 13 green
 LEGAL_PAGES = ("privacy", "terms", "support")
+WALK = "learn/swap/"       # the step-by-step walkthrough (site-walkthrough.md §3); its data comes from the app
+LAB = "labs/page-size/"    # repository's scripts/web/build_web_data.py, as walk.json and lab.json
 
 
 def fail(message):
@@ -166,6 +170,45 @@ T = {
          "app under About and licenses → Licenses."),
     ),
     closing_h="Start with your first theorem",
+    hero_try=("Walk through the first proof", "Free, in your browser, no sign-up."),
+    labs_try="In your browser: the page size limiter lab",
+    walk_page=("Step-by-step proof: swap P ∧ Q — Lean Playground",
+               "Prove Q ∧ P from h : P ∧ Q in Lean 4 by tapping, one step at a time. See every goal before and after, a "
+               "typical error, and download the .lean file."),
+    lab_page=("Lab: page_size in Rust and in Lean — Lean Playground",
+              "A Rust function caps a page size at 100. Pick one of two implementations and see which properties Lean "
+              "proves for a hand-written model of it."),
+    lab=dict(
+        eyebrow="Lab · Rust · 3 min", h1="The page size limiter", value_spoken="requested {r} gives {a}",
+        label="With requested = 1, an implementation that always returns 0 gives 0. It never goes over 100, so only "
+              "the second property catches it.",
+        tiles=("implementations", "properties", "counterexample"),
+        story=("An API returns at most 100 items per page. The Rust function `page_size` takes the number a client "
+               "asked for and caps it at 100.",
+               "Two properties say what “caps it” means. Pick an implementation and see which of them hold."),
+        frame=("Experiment", "Results prepared with Lean"),
+        picker="Implementation", names=dict(min="Capped at 100", zero="Always 0"),
+        callout=("What Lean checked",
+                 "Lean did not read the Rust code. It checked a Lean model of `page_size`, written by hand to match it. "
+                 "If the model and the Rust differ, these results say nothing about the Rust.",
+                 "Rust's `u32` is modelled as `Nat`, a natural number. Each property is checked for every natural "
+                 "number, which covers every `u32` value."),
+        tags=("Rust source", "Lean model, written by hand"),
+        properties="Properties",
+        verdicts=("Holds", "Fails", "Lean proved it for every request.", "Fails at requested = {r}."),
+        reasons={("min", "never_over"): "`min r 100` is never more than 100.",
+                 ("min", "keeps_small"): "If `r ≤ 100`, then `min r 100 = r`.",
+                 ("zero", "never_over"): "0 is never more than 100, so this implementation passes too.",
+                 ("zero", "keeps_small"): "1 is at most 100, so the result should be 1. Lean checked that the model "
+                                          "returns 0."},
+        counter=("Request", "Expected", "Actual", "Source line"),
+        panel="Results for {name}", marked="line {n}, used by the counterexample",
+        provenance="Prepared on {date} from {path} at revision {rev}, with Lean {version}. This page doesn't run Rust "
+                   "or Lean; it shows the saved results.",
+        takeaway=("Takeaway", "The first property alone lets a function that always returns 0 pass. The second one "
+                              "rules it out: together they say what “caps at 100” means."),
+        app="In the app, the lessons “{a}” and “{b}” write this function in Lean and prove it step by step.",
+    ),
     lessons_word=lambda n: f"{n} lesson" if n == 1 else f"{n} lessons",
     legal=dict(
         privacy=("Privacy Policy — Lean Playground",
@@ -298,6 +341,48 @@ T = {
          "приложении и лицензии» → «Лицензии»."),
     ),
     closing_h="Начните с первой теоремы",
+    hero_try=("Пройти первое доказательство", "Бесплатно, в браузере, без регистрации."),
+    labs_try="В браузере: лаборатория «Ограничитель размера страницы»",
+    walk_page=("Доказательство по шагам: P ∧ Q → Q ∧ P — Lean Playground",
+               "Докажите Q ∧ P из h : P ∧ Q на Lean 4 касаниями, шаг за шагом. Цели до и после каждого шага, типичная "
+               "ошибка и готовый файл .lean для загрузки."),
+    lab_page=("Лаборатория: page_size на Rust и Lean — Lean Playground",
+              "Функция на Rust ограничивает размер страницы числом 100. Выберите одну из двух реализаций и посмотрите, "
+              "какие свойства Lean доказал для её модели."),
+    lab=dict(
+        eyebrow="Лаборатория · Rust · 3 мин", h1="Ограничитель размера страницы",
+        value_spoken="при requested = {r} получается {a}",
+        label="При requested = 1 реализация, которая всегда возвращает 0, даёт 0. Больше 100 она не возвращает никогда, "
+              "поэтому её ловит только второе свойство.",
+        tiles=("реализации", "свойства", "контрпример"),
+        story=("API отдаёт не больше 100 записей на страницу. Функция `page_size` на Rust берёт число, которое запросил "
+               "клиент, и ограничивает его сотней.",
+               "Что значит «ограничивает», говорят два свойства. Выберите реализацию и посмотрите, какие из них "
+               "выполняются."),
+        frame=("Опыт", "Результаты получены заранее с Lean"),
+        picker="Реализация", names=dict(min="С ограничением", zero="Всегда 0"),
+        callout=("Что проверил Lean",
+                 "Lean не читал код на Rust. Он проверил модель `page_size` на Lean, написанную вручную по этому коду. "
+                 "Если модель и код на Rust расходятся, эти результаты ничего не говорят о Rust.",
+                 "Тип `u32` из Rust моделируется типом `Nat` — натуральным числом. Каждое свойство проверяется для всех "
+                 "натуральных чисел, а значит, и для всех значений `u32`."),
+        tags=("Исходный код на Rust", "Модель на Lean, написана вручную"),
+        properties="Свойства",
+        verdicts=("Выполняется", "Не выполняется", "Lean доказал это для любого запроса.",
+                  "Не выполняется при requested = {r}."),
+        reasons={("min", "never_over"): "`min r 100` никогда не больше 100.",
+                 ("min", "keeps_small"): "Если `r ≤ 100`, то `min r 100 = r`.",
+                 ("zero", "never_over"): "0 никогда не больше 100, поэтому эта реализация тоже проходит.",
+                 ("zero", "keeps_small"): "1 не больше 100, значит, результат должен быть 1. Lean проверил, что модель "
+                                          "возвращает 0."},
+        counter=("Запрос", "Ожидалось", "Получено", "Строка исходного кода"),
+        panel="Результаты: {name}", marked="строка {n}, её использует контрпример",
+        provenance="Подготовлено {date} по {path}, ревизия {rev}, Lean {version}. Эта страница не запускает ни Rust, "
+                   "ни Lean — она показывает сохранённые результаты.",
+        takeaway=("Вывод", "Одно первое свойство пропускает функцию, которая всегда возвращает 0. Второе её отсекает: "
+                           "вместе они и говорят, что значит «ограничить сотней»."),
+        app="В приложении уроки «{a}» и «{b}» пишут эту функцию на Lean и шаг за шагом доказывают её свойства.",
+    ),
     lessons_word=lambda n: f"{n} " + ("урок" if n % 10 == 1 and n % 100 != 11 else
                                        "урока" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "уроков"),
     legal=dict(
@@ -387,7 +472,8 @@ def load_data():
         support = (content / "Legal" / lang / "support.md").read_text("utf-8")
         if SIZES[lang]["download"] not in support:
             fail(f"Content/Legal/{lang}/support.md doesn't give the Mathlib basics size {SIZES[lang]['download']}")
-    return dict(modules=modules, per_module=per_module, labs=labs)
+    titles = {lesson["id"]: lesson["title"] for lesson in lessons}
+    return dict(modules=modules, per_module=per_module, labs=labs, titles=titles)
 
 
 # ---------------------------------------------------------------- images (site.md §8.3)
@@ -826,6 +912,7 @@ def landing(lang, data, css_hash):
 <p class="eyebrow">{esc(t['eyebrow'])}</p>
 <h1 id="hero-title">{esc(t['h1'])}</h1>
 <p class="lead">{esc(t['lead'])}</p>
+<a class="hero-try" href="{WALK}"><span class="hero-try-title">{esc(t['hero_try'][0])}</span><span class="hero-try-sub">{esc(t['hero_try'][1])}</span>{ARROW}</a>
 <div class="hero-store">
 {store_badge(lang, rel, None, "hero-soon", soon)}
 {note}
@@ -873,7 +960,9 @@ def landing(lang, data, css_hash):
         f'<h3>{esc(lab["title"][lang])}</h3>'
         f'<p class="lab-value{" small" if len(lab["hero"]["value"]) > 9 else ""}">{esc(lab["hero"]["value"])}</p>'
         f'<p class="lab-sub">{esc(lab["subtitle"][lang])}</p></li>' for lab in data["labs"])
-    labs = section("labs", t["labs_h"], f'<p class="intro">{esc(t["labs_intro"])}</p>\n<ul class="labs">\n{labs}\n</ul>')
+    labs = section("labs", t["labs_h"], f'<p class="intro">{esc(t["labs_intro"])}</p>\n'
+                   f'<p class="labs-try"><a href="{LAB}">{esc(t["labs_try"])}&nbsp;<span aria-hidden="true">→</span></a></p>\n'
+                   f'<ul class="labs">\n{labs}\n</ul>')
 
     facts = "\n".join(f"<li><strong>{esc(label)}</strong> {inline(text)}</li>" for label, text in t["mathlib_facts"])
     code = highlight(MATHLIB_CODE.format(*t["comments"]))
@@ -975,7 +1064,7 @@ def not_found(css_hash):
 
 def sitemap(lastmod):
     urls = []
-    for path_en in ("", *(f"{name}/" for name in LEGAL_PAGES)):
+    for path_en in ("", *(f"{name}/" for name in LEGAL_PAGES), WALK, LAB):
         for lang in LANGS:
             alternates = "".join(
                 f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{page_url(target, path_en)}"/>'
@@ -986,12 +1075,471 @@ def sitemap(lastmod):
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
 
 
+# ---------------------------------------------------------------- walkthrough and lab (site-walkthrough.md)
+
+WALK_STATES = ["start"] + [f"{a}/{b}" for a in ("sorry", "h.left", "h.right") for b in ("sorry", "h.left", "h.right")]
+WALK_STRINGS = """eyebrow title lead view viewLive viewAll progress back backName goals known prove next change selGoal clear
+hintGoal hintH hintPart hintOther under liveOne inserts hName parts resultSplit resultClosed errLine required given message
+stepLabel before after twoGoals closes noneLeft rewind close pillDraft1 pillDraft2 pillError1 pillError2 pillProved
+treeRoot treeBranch treeSplit treeProved treeOpen treeCurrent treeError proved provedText steps branches startOver
+download openApp shareHint instructions appLine soon provenance codeLabel allStart all1 all2 allWrong all3 allFinished
+errFacts""".split()
+MONTH_NAMES = {"en": "January February March April May June July August September October November December".split(),
+               "ru": MONTHS["ru"]}
+
+
+def svg(paths, size, cls=""):
+    return (f'<svg{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} viewBox="0 0 24 24" width="{size}" height="{size}" '
+            'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true" focusable="false">{paths}</svg>')
+
+
+ARROW = svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20, "hero-try-arrow")
+ICON_BACK = svg('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', 16)
+ICON_DOWNLOAD = svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', 18)
+ICON_BRANCH = svg('<path d="M6 3v18"/><path d="M6 13c0-4 4-6 8-6h4"/><path d="m15 4 3 3-3 3"/>', 16, "i-branch")
+ICON_CHECK = svg('<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/>'
+                 '<path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/>', 16, "i-check")
+ICON_CROSS = svg('<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/>'
+                 '<path d="m8.5 8.5 7 7m0-7-7 7" stroke="var(--icon-on, #fff)" stroke-width="2.4"/>', 16, "i-cross")
+SEAL = ('<svg class="seal" viewBox="0 0 24 24" width="46" height="46" aria-hidden="true" focusable="false">'
+        '<path d="M12 1.8l2.4 1.9 3-.3 1 2.9 2.7 1.4-.6 3 1.6 2.6-2.2 2.1-.2 3-3 .6-1.7 2.5-2.9-1-2.8 1L7.6 18l-3-.6'
+        '-.2-3-2.2-2.1 1.6-2.6-.6-3 2.7-1.4 1-2.9 3 .3z" fill="currentColor"/><path d="m8 12.2 2.8 2.8L16.3 9.3" '
+        'fill="none" stroke="var(--card-raised)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+RUST_KEYWORDS = {"pub", "fn", "let", "mut", "return", "if", "else"}
+
+
+def fill(template, **values):
+    return re.sub(r"\{(\w+)\}", lambda m: str(values[m.group(1)]) if m.group(1) in values else m.group(0), template)
+
+
+def long_date(iso, lang):
+    day = datetime.date.fromisoformat(iso)
+    return f"{day.day} {MONTH_NAMES[lang][day.month - 1]} {day.year}" + (" г." if lang == "ru" else "")
+
+
+def load_walk(lang):
+    rel = ("ru/" if lang == "ru" else "") + WALK + "walk.json"
+    path = ROOT / rel
+    if not path.exists():
+        fail(f"{rel} is missing: run scripts/web/build_web_data.py in the app repository")
+    walk = json.loads(path.read_text("utf-8"))
+    missing = [k for k in WALK_STATES if k not in walk.get("states", {})]
+    if missing:
+        fail(f"{rel} is missing the states {', '.join(missing)}: run scripts/web/build_web_data.py")
+    if walk.get("lang") != lang or [s["n"] for s in walk.get("steps", [])] != [1, 2, 3]:
+        fail(f"{rel}: expected the {lang} walkthrough with steps 1–3")
+    missing = [k for k in WALK_STRINGS if k not in walk.get("strings", {})]
+    if missing:
+        fail(f"{rel} is missing the strings {', '.join(missing)}")
+    used = {g["target"] for st in walk["states"].values() for g in st["goals"]} | {h["type"] for h in walk["hypotheses"]}
+    if used - set(walk.get("formulas", {})):
+        fail(f"{rel} has no tokens for {used - set(walk['formulas'])}")
+    if not walk["states"][walk["done"]].get("proved"):
+        fail(f"{rel}: the state {walk['done']} is not the finished proof")
+    return walk
+
+
+def load_lab():
+    rel = LAB + "lab.json"
+    if not (ROOT / rel).exists():
+        fail(f"{rel} is missing: run scripts/web/build_web_data.py in the app repository")
+    lab = json.loads((ROOT / rel).read_text("utf-8"))
+    impls = [i["id"] for i in lab.get("implementations", [])]
+    props = [p["id"] for p in lab.get("properties", [])]
+    found = {(r["implementation"], r["property"]) for r in lab.get("results", [])}
+    missing = [f"{i}/{p}" for i in impls for p in props if (i, p) not in found]
+    if impls != ["min", "zero"] or len(props) != 2 or missing:
+        fail(f"{rel}: expected the implementations min and zero with two results each (missing {missing})")
+    counter = [r for r in lab["results"] if r["verdict"] == "counterexample"]
+    if [(r["implementation"], r["requested"], r["expected"], r["actual"]) for r in counter] != [("zero", 1, 1, 0)]:
+        fail(f"{rel}: the copy says only Always 0 fails, at requested = 1 (expected 1, actual 0); the data now says "
+             f"{counter}. Update the copy in build.py.")
+    return lab
+
+
+def tokens_html(walk, text):
+    """A formula as Lean prints it, connectives coloured (the read-only FormulaText)."""
+    out, toks = [], walk["formulas"][text]["tokens"]
+    for i, tok in enumerate(toks):
+        if i and toks[i - 1][0] != "(" and tok[0] != ")":
+            out.append(" ")
+        out.append(f'<span class="sym">{esc(tok[0])}</span>' if len(tok) == 3 else esc(tok[0]))
+    return "".join(out)
+
+
+def formula_html(walk, text):
+    spoken = walk["formulas"][text]["spoken"]
+    if spoken == text:
+        return tokens_html(walk, text)
+    return f'<span aria-hidden="true">{tokens_html(walk, text)}</span><span class="vh">{esc(spoken)}</span>'
+
+
+def hyp_rows(walk):
+    """Hypotheses as Lean groups them: adjacent variables of one type share a row (P Q : Prop)."""
+    rows = []
+    for h in walk["hypotheses"]:
+        if rows and not h["isProp"] and not rows[-1][1]["isProp"] and rows[-1][1]["type"] == h["type"]:
+            rows[-1][0].append(h["name"])
+        else:
+            rows.append(([h["name"]], h))
+    return rows
+
+
+def goal_text(walk, goals):
+    s = walk["strings"]
+    blocks = []
+    for g in goals:
+        lines = [f'<span class="gt-case">case {esc(g["case"])}</span>'] if g["case"] else []
+        lines += [f'<span class="gt-line"><span class="gt-name">{esc(" ".join(names))}</span> : '
+                  f'{formula_html(walk, h["type"])}</span>' for names, h in hyp_rows(walk)]
+        lines.append(f'<span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span>'
+                     f'<span class="vh">{esc(s["prove"])}:</span> <span class="gt-target">{formula_html(walk, g["target"])}'
+                     f'</span></span>')
+        blocks.append('<span class="gt-goal">' + "".join(lines) + "</span>")
+    return '<div class="goal-text">' + "".join(blocks) + "</div>"
+
+
+def numbered(lines, hl, marks=None):
+    """Code lines with the line-number gutter; `marks` maps a line number to the hidden words its ✕ stands for."""
+    marks = marks or {}
+    out = []
+    for n, line in enumerate(lines, 1):
+        if n in marks:
+            out.append(f'<span class="ln ln-err"><span class="gut" aria-hidden="true">✕</span>{hl(line)}'
+                       f'<span class="vh">, {esc(marks[n])}</span></span>')
+        else:
+            out.append(f'<span class="ln"><span class="gut" aria-hidden="true">{n}</span>{hl(line)}</span>')
+    return "".join(out)
+
+
+def highlight_rust(line):
+    return re.sub(r"[A-Za-z_]\w*|[^A-Za-z_]+", lambda m: f'<span class="syn-keyword">{m.group(0)}</span>'
+                  if m.group(0) in RUST_KEYWORDS else esc(m.group(0)), line)
+
+
+def badge40(lang, rel, note_id):
+    """Apple's badge 40 px tall, black in light and white in dark, with the "Coming soon" note before release."""
+    t = T[lang]
+    black, white = f"appstore-black-{lang}.svg", f"appstore-white-{lang}.svg"
+    described = f' aria-describedby="{note_id}"' if not RELEASED else ""
+    note = f'<p class="note" id="{note_id}">{esc(t["soon"])}</p>' if not RELEASED else ""
+    return (f'<a class="badge-link badge-40" href="{STORE_URL}"{described}><picture><source '
+            f'media="(prefers-color-scheme: dark)" srcset="{rel}assets/badges/{white}"><img src="{rel}assets/badges/'
+            f'{black}" width="{badge_width(black, 40)}" height="40" alt="{attr(t["badge_alt"])}"></picture></a>{note}')
+
+
+def walk_error_card(walk, state, goal, focusable):
+    s, e = walk["strings"], goal["error"]
+    code = state["lines"][e["line"] - 3].strip(" ·")
+    tab = ' tabindex="-1" id="w-err"' if focusable else ""
+    return f"""<div class="err-card l2">
+<p class="err-head"><span class="disc disc-error" aria-hidden="true">✕</span><code class="err-code">{esc(code)}</code><span class="err-ln">{esc(fill(s['errLine'], n=e['line']))}</span></p>
+<p class="err-sum"{tab}><span class="err-bang" aria-hidden="true">!</span><span>{inline(e['why'])}</span></p>
+<div class="req-giv"><div class="rg rg-req"><p class="label">{esc(s['required'])}</p><p class="rg-v">{formula_html(walk, e['required'])}</p></div><div class="rg rg-giv"><p class="label">{esc(s['given'])}</p><p class="rg-v">{formula_html(walk, e['given'])}</p></div></div>
+<p class="footnote err-facts">{inline(s['errFacts'])}</p>
+<details class="lean-msg"><summary>{esc(s['message'])}</summary><pre tabindex="0" aria-label="{attr(s['message'])}">{esc(e['message'])}</pre></details>
+</div>"""
+
+
+def walk_code_card(walk, lines, pill_cls, pill_text, label):
+    rows = numbered(lines, highlight)
+    return (f'<div class="code-card walk-code"><div class="code-head"><span class="file">{esc(walk["file"])}</span>'
+            f'<span class="code-pill {pill_cls}">{esc(pill_text)}</span></div><pre tabindex="0" aria-label="{attr(label)}">'
+            f"<code>{rows}</code></pre></div>")
+
+
+def open_app(walk, lang, rel, note_id):
+    s = walk["strings"]
+    panel = "".join(f"<p>{esc(p)}</p>" for p in s["instructions"])
+    return (f'<details class="open-app"><summary class="btn btn-secondary">{esc(s["openApp"])}</summary>'
+            f'<div class="app-panel">{panel}<div class="panel-badge">{badge40(lang, rel, note_id)}</div></div></details>')
+
+
+def download_link(walk):
+    return f'<a class="btn btn-primary" href="{esc(walk["file"])}" download>{ICON_DOWNLOAD}{esc(walk["strings"]["download"])}</a>'
+
+
+def before_after(walk, x, live=False):
+    """A step's goals before and after (§3.3 step card, §3.6 All steps). In the live card "No goals left." shows only
+    once the whole proof is done, so the script can drop it (class none-left)."""
+    s = walk["strings"]
+    if "after" in x:
+        after = f'<p class="ba-note">{esc(s["twoGoals"])}</p>' + goal_text(walk, x["after"])
+    else:
+        after = (f'<p class="ba-closed"><span class="disc disc-done" aria-hidden="true"><i></i></span>'
+                 f'<span>{inline(fill(s["closes"], goal=x["closes"]))}</span></p>'
+                 + (f'<p class="ba-note{" none-left" if live else ""}">{esc(s["noneLeft"])}</p>' if x["goalsLeft"] == 0 else ""))
+    return (f'<div class="ba"><div class="ba-col"><p class="label">{esc(s["before"])}</p>{goal_text(walk, x["before"])}</div>'
+            f'<span class="ba-arrow" aria-hidden="true"><span class="ba-r">→</span><span class="ba-d">↓</span></span>'
+            f'<div class="ba-col"><p class="label">{esc(s["after"])}</p>{after}</div></div>')
+
+
+def walk_templates(walk, lang, rel):
+    """Markup the script copies into the live view: it changes only with walk.json, so build.py writes it once."""
+    s, F = walk["strings"], walk["formulas"]
+    known = {}
+    for split in (False, True):
+        rows = []
+        for names, h in hyp_rows(walk):
+            typ = formula_html(walk, h["type"])
+            if not h["isProp"]:
+                rows.append(f"<p>{esc(' '.join(names))} : {typ}</p>")
+            elif not split or not h.get("parts"):
+                rows.append(f'<p><span class="name-chip">{esc(h["name"])}</span> : {typ}</p>')
+            else:
+                parts = "".join(
+                    f'<li><button type="button" class="part" data-part="{attr(p["name"])}" aria-pressed="false" '
+                    f'aria-label="{attr(fill(s["hName"], name=p["name"], type=F[p["type"]]["spoken"]))}"><b>{esc(p["name"])}</b>'
+                    f'&nbsp;: {formula_html(walk, p["type"])}</button></li>' for p in h["parts"])
+                rows.append(f'<button type="button" class="h-row" data-h aria-expanded="false" aria-controls="w-parts" '
+                            f'aria-label="{attr(fill(s["hName"], name=h["name"], type=F[h["type"]]["spoken"]))}">'
+                            f'<span class="name-chip">{esc(h["name"])}</span>&nbsp;:&nbsp;<span>{typ}</span>'
+                            f'<span class="chev" aria-hidden="true"></span></button><div class="parts-wrap" id="w-parts" hidden>'
+                            f'<span class="parts-rail" aria-hidden="true"></span><ul class="parts" aria-label="{attr(s["parts"])}">'
+                            f'{parts}</ul></div>')
+        known[split] = f'<p class="label">{esc(s["known"])}</p><div class="known">{"".join(rows)}</div>'
+    errors = {}
+    for state in walk["states"].values():
+        for g in state["goals"]:
+            if g["status"] == "error":
+                errors.setdefault(g["error"]["line"], walk_error_card(walk, state, g, True))
+    steps = [f'<template id="w-step-{x["n"]}"><div class="step-card l2" tabindex="-1" role="group" aria-labelledby="w-sc">'
+             f'<div class="sc-head"><p class="label" id="w-sc">{esc(fill(s["stepLabel"], n=x["n"], k=x["line"]))}</p>'
+             f'<code class="sc-code">{highlight(x["code"])}</code><button type="button" class="sc-x" data-close '
+             f'aria-label="{attr(s["close"])}">✕</button></div>{before_after(walk, x, True)}<button type="button" '
+             f'class="btn btn-secondary" data-rewind="{x["line"]}">{esc(s["rewind"])}</button></div></template>'
+             for x in walk["steps"]]
+    done = (f'<div class="proved-card l2">{SEAL}<h3 tabindex="-1" id="w-proved">{esc(s["proved"])}</h3>'
+            f'<p class="proved-text">{inline(s["provedText"])}</p><ul class="stat-chips"><li>{esc(s["steps"])}</li>'
+            f'<li>{esc(s["branches"])}</li></ul><div class="pair">{download_link(walk)}'
+            f'{open_app(walk, lang, rel, "soon-panel")}</div><button type="button" class="text-btn" data-restart>'
+            f'{esc(s["startOver"])}</button></div><div class="app-line"><p class="footnote">{esc(s["appLine"])}</p>'
+            f'{badge40(lang, rel, "soon-live")}</div>')
+    # The result strips (§3.3): after the split, and after each branch closes (naming the other branch's goal).
+    split = walk["states"]["sorry/sorry"]["goals"]
+    targets = [g["target"] for g in split]
+    strips = [("r-split", ICON_BRANCH, fill(s["resultSplit"], line=walk["actions"]["and"]["code"], a=targets[0], b=targets[1]))]
+    strips += [(f"r-{i}", ICON_CHECK, fill(s["resultClosed"], a=targets[i], b=targets[1 - i])) for i in (0, 1)]
+    strips = [f'<template id="w-{name}"><p class="result {"r-split" if name == "r-split" else "r-closed"}" tabindex="-1" '
+              f'id="w-result">{icon}<span>{inline(text)}</span></p></template>' for name, icon, text in strips]
+    # Per action: the capsule naming the selection, and the action button (§3.3 Next step, §3.7 names).
+    actions = []
+    for key, a in walk["actions"].items():
+        slug = key.replace(".", "-")
+        cap = s["selGoal"] if key == "and" else key
+        actions.append(f'<template id="w-cap-{slug}"><span class="sel-cap">{esc(cap)}<button type="button" class="sel-x" '
+                       f'data-clear aria-label="{attr(s["clear"])}">✕</button></span></template>')
+        actions.append(f'<template id="w-act-{slug}"><button type="button" class="action" data-act="{attr(key)}" '
+                       f'aria-label="{attr(fill(s["inserts"], title=a["title"], code=a["code"]))}" aria-describedby="w-ad">'
+                       f'<span class="a-title">{esc(a["title"])}</span><span class="a-detail" id="w-ad">{inline(a["detail"])}'
+                       f'</span><code class="a-pill">{esc(a["code"])}</code></button></template>')
+    return "\n".join([*strips, *actions,
+                      f'<template id="w-known0">{known[False]}</template>', f'<template id="w-known1">{known[True]}</template>',
+                      *(f'<template id="w-err-{line}">{card}</template>' for line, card in sorted(errors.items())),
+                      *steps, f'<template id="w-done">{done}</template>'])
+
+
+def walk_all_steps(walk, lang, rel):
+    """§3.6: every step with its state before and after, the planned error and the finished file, as plain HTML."""
+    s, states = walk["strings"], walk["states"]
+    steps = {x["n"]: x for x in walk["steps"]}
+    done_lines = states[walk["done"]]["lines"]
+    left_ok, right_ok = walk["done"].split("/")
+    wrong_key = f"{left_ok}/{next(c for c in walk['choices'] if c not in ('sorry', right_ok))}"
+    wrong_goal = next(g for g in states[wrong_key]["goals"] if g["status"] == "error")
+
+    def step(n, texts, extra=""):
+        x = steps[n]
+        line = done_lines[x["line"] - 3].strip()
+        intro = f"<p>{esc(texts[1])}</p>" if not extra else ""
+        rest = f"<p>{esc(texts[1])}</p>" if extra else ""
+        return f"""<li class="all-step">
+<h3>{esc(texts[0])}</h3>
+{intro}{extra}{rest}
+<p class="all-line"><code>{highlight(line)}</code><span class="all-ln">{esc(fill(s['errLine'], n=x['line']))}</span></p>
+{before_after(walk, x)}
+</li>"""
+
+    start = states["start"]["goals"][0]
+    wrong = (f'<div class="all-wrong"><h4 class="label">{esc(s["allWrong"][0])}</h4><p>{esc(s["allWrong"][1])}</p>'
+             f'{walk_error_card(walk, states[wrong_key], wrong_goal, False)}</div>')
+    proved = walk_code_card(walk, walk["head"] + done_lines, "pill-proved", s["pillProved"], walk["file"])
+    return f"""<section id="all-steps" class="all-steps" aria-labelledby="all-steps-title">
+<h2 id="all-steps-title">{esc(s['viewAll'])}</h2>
+<ol class="all-list">
+<li class="all-step">
+<h3>{esc(s['allStart'])}</h3>
+{goal_text(walk, [start])}
+</li>
+{step(1, s['all1'])}
+{step(2, s['all2'])}
+{step(3, s['all3'], wrong)}
+</ol>
+<div class="all-finished">
+<h3>{esc(s['allFinished'])}</h3>
+{proved}
+<div class="pair">{download_link(walk)}{open_app(walk, lang, rel, "soon-all")}</div>
+</div>
+<p class="footnote provenance">{esc(s['provenance'])}</p>
+</section>"""
+
+
+def walkthrough(lang, walk, css_hash, js_hash):
+    t, s = T[lang], walk["strings"]
+    rel = "../../" if lang == "en" else "../../../"
+    other_href = "../../ru/learn/swap/" if lang == "en" else "../../../learn/swap/"
+    title, description = t["walk_page"]
+    script = f'\n<script src="{rel}assets/walk.js?v={js_hash}" defer></script>'
+    view = (f'<div class="view-switch" role="group" aria-label="{attr(s["view"])}" hidden>'
+            f'<button type="button" class="seg" data-view="live" aria-pressed="true">{esc(s["viewLive"])}</button>'
+            f'<button type="button" class="seg" data-view="all" aria-pressed="false">{esc(s["viewAll"])}</button></div>')
+    live = f"""<section id="live" class="live" hidden aria-labelledby="live-title">
+<h2 id="live-title" class="vh">{esc(s['viewLive'])}</h2>
+<div class="walk-grid">
+<div class="walk-main">
+<div class="toolbar"><p class="progress-text" id="w-progress"></p><button type="button" class="btn btn-quiet" id="w-back" disabled>{ICON_BACK}<span>{esc(s['back'])}</span></button></div>
+<div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="tree-card"><p class="label" id="w-goals">{esc(s['goals'])}</p><ol class="tree" id="w-tree" aria-labelledby="w-goals"></ol></div>
+<div class="focus" id="w-focus"></div>
+</div>
+<div class="walk-side">
+<div class="code-card walk-code"><div class="code-head"><span class="file">{esc(walk['file'])}</span><span class="code-pill" id="w-pill"></span></div><pre tabindex="0" aria-label="{attr(s['codeLabel'])}"><code id="w-code"></code></pre></div>
+<p class="footnote provenance">{esc(s['provenance'])}</p>
+</div>
+</div>
+</section>"""
+    templates = walk_templates(walk, lang, rel)
+    main = f"""<main id="main" class="container sub-page walk-page" data-released="{'true' if RELEASED else 'false'}">
+<div class="page-top">
+<p class="eyebrow">{esc(s['eyebrow'])}</p>
+<h1>{esc(s['title'])}</h1>
+<p class="lead">{inline(s['lead'])}</p>
+</div>
+{view}
+<p class="vh" id="w-say" aria-live="polite"></p>
+{live}
+{walk_all_steps(walk, lang, rel)}
+{templates}
+</main>"""
+    return (head(lang, WALK, title, description, rel, css_hash, script) + "\n" + header(lang, rel, "../../", other_href)
+            + "\n" + main + "\n" + footer(lang, "../../", other_href))
+
+
+def source_ref(src, line=None):
+    """The Rust file's path (with a line), linked to the file at the revision when the repository is public."""
+    text = esc(src["path"]) + (f":{line}" if line else "")
+    url = src.get("url")
+    if url and line:
+        url += f"#L{line}"
+    return f'<a href="{attr(url)}"><code>{text}</code></a>' if url else f"<code>{text}</code>"
+
+
+def lab_page(lang, lab, data, css_hash):
+    t = T[lang]
+    c = t["lab"]
+    rel = "../../" if lang == "en" else "../../../"
+    other_href = "../../ru/labs/page-size/" if lang == "en" else "../../../labs/page-size/"
+    title, description = t["lab_page"]
+    results = {(r["implementation"], r["property"]): r for r in lab["results"]}
+    cx = next(r for r in lab["results"] if r["verdict"] == "counterexample")
+    src = lab["source"]
+    path_html = source_ref(src)
+    counts = (len(lab["implementations"]), len(lab["properties"]),
+              sum(r["verdict"] == "counterexample" for r in lab["results"]))
+    tiles = "".join(f'<li><span class="tile-v">{n}</span><span class="tile-l">{esc(label)}</span></li>'
+                    for n, label in zip(counts, c["tiles"]))
+    hero = f"""<section class="lab-hero" aria-labelledby="lab-title">
+<p class="eyebrow">{esc(c['eyebrow'])}</p>
+<h1 id="lab-title">{esc(c['h1'])}</h1>
+<p class="lab-hero-value"><span aria-hidden="true">{cx['requested']} → {cx['actual']}</span><span class="vh">{esc(fill(c['value_spoken'], r=cx['requested'], a=cx['actual']))}</span></p>
+<p class="lab-hero-label">{esc(c['label'])}</p>
+<ul class="lab-tiles">{tiles}</ul>
+</section>"""
+    story = "".join(f"<p>{inline(p)}</p>" for p in c["story"])
+
+    radios = "".join(
+        f'<label class="radio-card"><input type="radio" name="impl" id="impl-{i["id"]}" value="{i["id"]}"'
+        f'{" checked" if n == 0 else ""}><span class="rc-text"><span class="rc-name">{esc(c["names"][i["id"]])}</span>'
+        f'<code class="rc-code">{esc(i["body"].strip())}</code></span></label>'
+        for n, i in enumerate(lab["implementations"]))
+
+    def prop(impl, p):
+        r = results[(impl, p["id"])]
+        ok = r["verdict"] == "proved"
+        kind = "ok" if ok else "bad"
+        code = r["lean"] if ok else p["statement"] + "\n\n" + r["lean"]
+        head_text = c["verdicts"][2] if ok else fill(c["verdicts"][3], r=r["requested"])
+        body = [f'<pre class="lean-block" tabindex="0" aria-label="Lean: {attr(p["id"])}"><code>{highlight(code)}</code></pre>',
+                f'<div class="verdict verdict-{kind}">{ICON_CHECK if ok else ICON_CROSS}<p><strong>{esc(head_text)}</strong>'
+                f'<span class="verdict-why">{inline(c["reasons"][(impl, p["id"])])}</span></p></div>']
+        if not ok:
+            impl_data = next(i for i in lab["implementations"] if i["id"] == impl)
+            labels = c["counter"]
+            body.append(f'<dl class="cx"><div class="cx-box cx-req"><dt class="label">{esc(labels[0])}</dt><dd>{r["requested"]}</dd></div>'
+                        f'<div class="cx-box cx-exp"><dt class="label">{esc(labels[1])}</dt><dd>{r["expected"]}</dd></div>'
+                        f'<div class="cx-box cx-act"><dt class="label">{esc(labels[2])}</dt><dd>{r["actual"]}</dd></div></dl>')
+            body.append(f'<div class="cx-src"><p><span class="label">{esc(labels[3])}</span> '
+                        f'{source_ref(src, r["rustLine"])}</p><pre class="cx-line"><code>'
+                        f'{esc(impl_data["rust"].split(chr(10))[r["rustLine"] - 1])}</code></pre></div>')
+        return (f'<details class="prop"{"" if ok else " open"}><summary><span class="vdisc vdisc-{kind}" aria-hidden="true">'
+                f'{"✓" if ok else "✕"}</span><span class="prop-text">{esc(p["text"][lang])}</span><span class="vpill '
+                f'vpill-{kind}">{esc(c["verdicts"][0 if ok else 1])}</span></summary><div class="prop-body">'
+                + "".join(body) + "</div></details>")
+
+    panels = []
+    for i in lab["implementations"]:
+        impl = i["id"]
+        marks = {}
+        failing = [r for r in lab["results"] if r["implementation"] == impl and r["verdict"] == "counterexample"]
+        for r in failing:
+            marks[r["rustLine"]] = fill(c["marked"], n=r["rustLine"])
+        rust = i["rust"].rstrip("\n").split("\n")
+        model = i["lean"].rstrip("\n").split("\n")
+        rust_label, lean_label = f'{src["path"]}, {c["tags"][0]}', f'{src["model"]}, {c["tags"][1]}'
+        pair = (f'<div class="code-pair">'
+                f'<figure class="code-card code-fig"><figcaption class="code-head"><span class="file">{esc(src["path"])}</span>'
+                f'<span class="tag tag-rust">{esc(c["tags"][0])}</span></figcaption><pre tabindex="0" aria-label="{attr(rust_label)}">'
+                f'<code>{numbered(rust, highlight_rust, marks)}</code></pre></figure>'
+                f'<figure class="code-card code-fig"><figcaption class="code-head"><span class="file">{esc(src["model"])}</span>'
+                f'<span class="tag tag-lean">{esc(c["tags"][1])}</span></figcaption><pre tabindex="0" aria-label="{attr(lean_label)}">'
+                f'<code>{numbered(model, highlight)}</code></pre></figure></div>')
+        props = "".join(prop(impl, p) for p in lab["properties"])
+        panels.append(f'<div class="impl" data-impl="{impl}">\n<h3 class="impl-title">{esc(fill(c["panel"], name=c["names"][impl]))}</h3>\n'
+                      f'{pair}\n<h4 class="label props-label">{esc(c["properties"])}</h4>\n<div class="props">{props}</div>\n</div>')
+
+    frame = f"""<section class="lab-frame l2" aria-labelledby="frame-title">
+<div class="frame-head"><h2 id="frame-title" class="label">{esc(c['frame'][0])}</h2><p class="footnote">{esc(c['frame'][1])}</p></div>
+<fieldset class="picker"><legend>{esc(c['picker'])}</legend><div class="radio-cards">{radios}</div></fieldset>
+<div class="callout"><p class="label">{esc(c['callout'][0])}</p><p>{inline(c['callout'][1])}</p><p>{inline(c['callout'][2])}</p></div>
+{chr(10).join(panels)}
+</section>"""
+    prov = fill(esc(c["provenance"]), date=esc(long_date(lab["preparedOn"], lang)), path=path_html,
+                rev=f'<code>{esc(src["revision"][:12])}</code>', version=esc(lab["lean"]))
+    titles = data["titles"]
+    for lesson in ("where-tests-end", "page-size"):
+        if lesson not in titles:
+            fail(f"the lab's app line names the lesson {lesson}, which course.json no longer has")
+    app = fill(c["app"], a=titles["where-tests-end"][lang], b=titles["page-size"][lang])
+    main = f"""<main id="main" class="container sub-page lab-page">
+{hero}
+<div class="lab-story">{story}</div>
+{frame}
+<p class="footnote lab-prov">{prov}</p>
+<section class="takeaway" aria-labelledby="takeaway-title"><h2 id="takeaway-title" class="label">{esc(c['takeaway'][0])}</h2><p>{esc(c['takeaway'][1])}</p></section>
+<div class="app-line lab-app"><p>{esc(app)}</p>{badge40(lang, rel, "soon-lab")}</div>
+</main>"""
+    return (head(lang, LAB, title, description, rel, css_hash) + "\n" + header(lang, rel, "../../", other_href)
+            + "\n" + main + "\n" + footer(lang, "../../", other_href))
+
+
 # ---------------------------------------------------------------- build
 
 def check_copy():
     for lang in LANGS:
         t = T[lang]
         pages = [("landing", t["title"], t["description"])] + [(n, *t["legal"][n]) for n in LEGAL_PAGES]
+        pages += [("walkthrough", *t["walk_page"]), ("lab", *t["lab_page"])]
         for name, title, description in pages:
             if len(title) > 60:
                 fail(f"{lang} {name}: title is {len(title)} characters")
@@ -1015,6 +1563,12 @@ def main():
     data = load_data()
     check_images("--placeholders" in args)
     css_hash = hashlib.sha256((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
+    js_hash = hashlib.sha256((ROOT / "assets/walk.js").read_bytes()).hexdigest()[:8]
+    walks = {lang: load_walk(lang) for lang in LANGS}
+    lab = load_lab()
+    files = {lang: "\n".join(w["head"] + w["states"][w["done"]]["lines"]) + "\n" for lang, w in walks.items()}
+    if files["en"] != files["ru"]:
+        fail("the English and Russian walk.json hold different files")
     lastmod = {}
     for lang in LANGS:
         prefix = "ru/" if lang == "ru" else ""
@@ -1024,6 +1578,11 @@ def main():
             page, version = legal(lang, name, css_hash)
             write(f"{prefix}{name}/index.html", page)
             lastmod[(lang, f"{name}/")] = version or UPDATED
+        write(f"{prefix}{WALK}index.html", walkthrough(lang, walks[lang], css_hash, js_hash))
+        (ROOT / f"{prefix}{WALK}{walks[lang]['file']}").write_bytes(files[lang].encode("utf-8"))  # LF, final newline
+        lastmod[(lang, WALK)] = walks[lang]["preparedOn"]
+        write(f"{prefix}{LAB}index.html", lab_page(lang, lab, data, css_hash))
+        lastmod[(lang, LAB)] = lab["preparedOn"]
     write("404.html", not_found(css_hash))
     write("sitemap.xml", sitemap(lastmod))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}sitemap.xml\n")
@@ -1034,7 +1593,7 @@ def main():
         cname.unlink(missing_ok=True)
     else:
         write("CNAME", host + "\n")
-    print(f"built {BASE_URL}: 8 pages, 404.html, sitemap.xml, robots.txt{', CNAME' if cname.exists() else ''}")
+    print(f"built {BASE_URL}: 12 pages, swap.lean, 404.html, sitemap.xml, robots.txt{', CNAME' if cname.exists() else ''}")
 
 
 if __name__ == "__main__":

@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sergii-ziborov.github.io/lean-playground-site/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/"/>
   </url>
   <url>
     <loc>https://sergii-ziborov.github.io/lean-playground-site/ru/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/"/>
@@ -44,16 +44,44 @@
   </url>
   <url>
     <loc>https://sergii-ziborov.github.io/lean-playground-site/support/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/support/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/support/"/>
   </url>
   <url>
     <loc>https://sergii-ziborov.github.io/lean-playground-site/ru/support/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/support/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/support/"/>
+  </url>
+  <url>
+    <loc>https://sergii-ziborov.github.io/lean-playground-site/learn/swap/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/learn/swap/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/learn/swap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/learn/swap/"/>
+  </url>
+  <url>
+    <loc>https://sergii-ziborov.github.io/lean-playground-site/ru/learn/swap/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/learn/swap/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/learn/swap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/learn/swap/"/>
+  </url>
+  <url>
+    <loc>https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/labs/page-size/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/"/>
+  </url>
+  <url>
+    <loc>https://sergii-ziborov.github.io/lean-playground-site/ru/labs/page-size/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/labs/page-size/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/labs/page-size/"/>
   </url>
 </urlset>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+<title>Step-by-step proof: swap P ∧ Q — Lean Playground</title>
+<meta name="description" content="Prove Q ∧ P from h : P ∧ Q in Lean 4 by tapping, one step at a time. See every goal before and after, a typical error, and download the .lean file.">
+<link rel="canonical" href="https://sergii-ziborov.github.io/lean-playground-site/learn/swap/">
+<link rel="alternate" hreflang="en" href="https://sergii-ziborov.github.io/lean-playground-site/learn/swap/">
+<link rel="alternate" hreflang="ru" href="https://sergii-ziborov.github.io/lean-playground-site/ru/learn/swap/">
+<link rel="alternate" hreflang="x-default" href="https://sergii-ziborov.github.io/lean-playground-site/learn/swap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lean Playground">
+<meta property="og:title" content="Step-by-step proof: swap P ∧ Q — Lean Playground">
+<meta property="og:description" content="Prove Q ∧ P from h : P ∧ Q in Lean 4 by tapping, one step at a time. See every goal before and after, a typical error, and download the .lean file.">
+<meta property="og:url" content="https://sergii-ziborov.github.io/lean-playground-site/learn/swap/">
+<meta property="og:image" content="https://sergii-ziborov.github.io/lean-playground-site/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lean Playground: Learn Lean 4 on iPhone and iPad, with the Steps editor on an iPhone">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Step-by-step proof: swap P ∧ Q — Lean Playground">
+<meta name="twitter:description" content="Prove Q ∧ P from h : P ∧ Q in Lean 4 by tapping, one step at a time. See every goal before and after, a typical error, and download the .lean file.">
+<meta name="twitter:image" content="https://sergii-ziborov.github.io/lean-playground-site/assets/og-en.png">
+<meta name="twitter:image:alt" content="Lean Playground: Learn Lean 4 on iPhone and iPad, with the Steps editor on an iPhone">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css?v=143a6201">
+<script src="../../assets/walk.js?v=0f91d648" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../../"><img src="../../assets/icon-64.png" width="32" height="32" alt="">Lean Playground</a>
+<nav class="site-nav" aria-label="Sections"><ul><li><a href="../../#features">Features</a></li><li><a href="../../#course">Course</a></li><li><a href="../../#labs">Labs</a></li><li><a href="../../#mathlib">Mathlib</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+<a class="lang-switch" href="../../ru/learn/swap/" hreflang="ru" lang="ru">Русский</a>
+</div>
+</header>
+<main id="main" class="container sub-page walk-page" data-released="false">
+<div class="page-top">
+<p class="eyebrow">Step-by-step walkthrough · Lesson 2.10</p>
+<h1>Swap the parts of a proof</h1>
+<p class="lead">You know <code>h : P ∧ Q</code>. Prove <code>Q ∧ P</code> by tapping: choose each step, and the page shows what Lean answered.</p>
+</div>
+<div class="view-switch" role="group" aria-label="View" hidden><button type="button" class="seg" data-view="live" aria-pressed="true">Step by step</button><button type="button" class="seg" data-view="all" aria-pressed="false">All steps</button></div>
+<p class="vh" id="w-say" aria-live="polite"></p>
+<section id="live" class="live" hidden aria-labelledby="live-title">
+<h2 id="live-title" class="vh">Step by step</h2>
+<div class="walk-grid">
+<div class="walk-main">
+<div class="toolbar"><p class="progress-text" id="w-progress"></p><button type="button" class="btn btn-quiet" id="w-back" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Back</span></button></div>
+<div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="tree-card"><p class="label" id="w-goals">Goals</p><ol class="tree" id="w-tree" aria-labelledby="w-goals"></ol></div>
+<div class="focus" id="w-focus"></div>
+</div>
+<div class="walk-side">
+<div class="code-card walk-code"><div class="code-head"><span class="file">swap.lean</span><span class="code-pill" id="w-pill"></span></div><pre tabindex="0" aria-label="swap.lean, current code"><code id="w-code"></code></pre></div>
+<p class="footnote provenance">Lean checked every state on this page in advance: Lean 4.31.0-nightly-2026-04-02, 30 November 2026. Lean doesn't run in your browser; to write your own lines, open the file in the app.</p>
+</div>
+</div>
+</section>
+<section id="all-steps" class="all-steps" aria-labelledby="all-steps-title">
+<h2 id="all-steps-title">All steps</h2>
+<ol class="all-list">
+<li class="all-step">
+<h3>Start</h3>
+<div class="goal-text"><span class="gt-goal"><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target"><span aria-hidden="true">Q <span class="sym">∧</span> P</span><span class="vh">Q and P</span></span></span></span></div>
+</li>
+<li class="all-step">
+<h3>Step 1. Split the goal</h3>
+<p>Tap ∧ in the goal, then Prove both parts.</p>
+<p class="all-line"><code><span class="syn-tactic">constructor</span></code><span class="all-ln">Line 3</span></p>
+<div class="ba"><div class="ba-col"><p class="label">Before</p><div class="goal-text"><span class="gt-goal"><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target"><span aria-hidden="true">Q <span class="sym">∧</span> P</span><span class="vh">Q and P</span></span></span></span></div></div><span class="ba-arrow" aria-hidden="true"><span class="ba-r">→</span><span class="ba-d">↓</span></span><div class="ba-col"><p class="label">After</p><p class="ba-note">Two goals, the same facts.</p><div class="goal-text"><span class="gt-goal"><span class="gt-case">case left</span><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target">Q</span></span></span><span class="gt-goal"><span class="gt-case">case right</span><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target">P</span></span></span></div></div></div>
+</li>
+<li class="all-step">
+<h3>Step 2. Prove Q</h3>
+<p>Tap h to see its parts, then Use h.right.</p>
+<p class="all-line"><code><span class="syn-symbol">·</span> <span class="syn-tactic">exact</span> h.right</code><span class="all-ln">Line 4</span></p>
+<div class="ba"><div class="ba-col"><p class="label">Before</p><div class="goal-text"><span class="gt-goal"><span class="gt-case">case left</span><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target">Q</span></span></span></div></div><span class="ba-arrow" aria-hidden="true"><span class="ba-r">→</span><span class="ba-d">↓</span></span><div class="ba-col"><p class="label">After</p><p class="ba-closed"><span class="disc disc-done" aria-hidden="true"><i></i></span><span>Closes the goal <code>Q</code>.</span></p></div></div>
+</li>
+<li class="all-step">
+<h3>Step 3. Prove P</h3>
+<div class="all-wrong"><h4 class="label">A wrong turn</h4><p>In the branch P, Use h.right gives an error:</p><div class="err-card l2">
+<p class="err-head"><span class="disc disc-error" aria-hidden="true">✕</span><code class="err-code">exact h.right</code><span class="err-ln">Line 5</span></p>
+<p class="err-sum"><span class="err-bang" aria-hidden="true">!</span><span><code>P</code> is needed here, but <code>h.right</code> has type <code>Q</code>.</span></p>
+<div class="req-giv"><div class="rg rg-req"><p class="label">Required</p><p class="rg-v">P</p></div><div class="rg rg-giv"><p class="label">Given</p><p class="rg-v">Q</p></div></div>
+<p class="footnote err-facts"><code>h</code> holds two facts: <code>h.left : P</code> and <code>h.right : Q</code>.</p>
+<details class="lean-msg"><summary>Lean's message</summary><pre tabindex="0" aria-label="Lean&#x27;s message">Type mismatch
+  h.right
+has type
+  Q
+but is expected to have type
+  P</pre></details>
+</div></div><p>Use h.left instead.</p>
+<p class="all-line"><code><span class="syn-symbol">·</span> <span class="syn-tactic">exact</span> h.left</code><span class="all-ln">Line 5</span></p>
+<div class="ba"><div class="ba-col"><p class="label">Before</p><div class="goal-text"><span class="gt-goal"><span class="gt-case">case right</span><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target">P</span></span></span></div></div><span class="ba-arrow" aria-hidden="true"><span class="ba-r">→</span><span class="ba-d">↓</span></span><div class="ba-col"><p class="label">After</p><p class="ba-closed"><span class="disc disc-done" aria-hidden="true"><i></i></span><span>Closes the goal <code>P</code>.</span></p><p class="ba-note">No goals left.</p></div></div>
+</li>
+</ol>
+<div class="all-finished">
+<h3>The finished file</h3>
+<div class="code-card walk-code"><div class="code-head"><span class="file">swap.lean</span><span class="code-pill pill-proved">✓ Proved</span></div><pre tabindex="0" aria-label="swap.lean"><code><span class="ln"><span class="gut" aria-hidden="true">1</span><span class="syn-keyword">theorem</span> swap (P Q : Prop)</span><span class="ln"><span class="gut" aria-hidden="true">2</span>    (h : P <span class="syn-symbol">∧</span> Q) : Q <span class="syn-symbol">∧</span> P := <span class="syn-keyword">by</span></span><span class="ln"><span class="gut" aria-hidden="true">3</span>  <span class="syn-tactic">constructor</span></span><span class="ln"><span class="gut" aria-hidden="true">4</span>  <span class="syn-symbol">·</span> <span class="syn-tactic">exact</span> h.right</span><span class="ln"><span class="gut" aria-hidden="true">5</span>  <span class="syn-symbol">·</span> <span class="syn-tactic">exact</span> h.left</span></code></pre></div>
+<div class="pair"><a class="btn btn-primary" href="swap.lean" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download swap.lean</a><details class="open-app"><summary class="btn btn-secondary">Open the file in the app</summary><div class="app-panel"><p>Lean Playground opens .lean files sent to it.</p><p>On iPhone or iPad: download the file, open it in the Files app under Downloads, tap Share and choose Lean Playground.</p><p>On a computer: send the file to your iPhone or iPad with AirDrop, Mail or iCloud Drive, then open it the same way.</p><div class="panel-badge"><a class="badge-link badge-40" href="https://apps.apple.com/app/id6838886059" aria-describedby="soon-all"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/appstore-white-en.svg"><img src="../../assets/badges/appstore-black-en.svg" width="120" height="40" alt="Download on the App Store"></picture></a><p class="note" id="soon-all">Coming soon to the App Store.</p></div></div></details></div>
+</div>
+<p class="footnote provenance">Lean checked every state on this page in advance: Lean 4.31.0-nightly-2026-04-02, 30 November 2026. Lean doesn't run in your browser; to write your own lines, open the file in the app.</p>
+</section>
+<template id="w-r-split"><p class="result r-split" tabindex="-1" id="w-result"><svg class="i-branch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v18"/><path d="M6 13c0-4 4-6 8-6h4"/><path d="m15 4 3 3-3 3"/></svg><span><code>constructor</code> split the goal in two: <code>Q</code> and <code>P</code>.</span></p></template>
+<template id="w-r-0"><p class="result r-closed" tabindex="-1" id="w-result"><svg class="i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><span><code>Q</code> is proved. Next: <code>P</code>.</span></p></template>
+<template id="w-r-1"><p class="result r-closed" tabindex="-1" id="w-result"><svg class="i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="var(--icon-on, #fff)" stroke-width="2.4"/></svg><span><code>P</code> is proved. Next: <code>Q</code>.</span></p></template>
+<template id="w-cap-and"><span class="sel-cap">∧ in the goal<button type="button" class="sel-x" data-clear aria-label="Clear selection">✕</button></span></template>
+<template id="w-act-and"><button type="button" class="action" data-act="and" aria-label="Prove both parts. Inserts constructor." aria-describedby="w-ad"><span class="a-title">Prove both parts</span><span class="a-detail" id="w-ad">Two goals: <code>Q</code>, then <code>P</code>.</span><code class="a-pill">constructor</code></button></template>
+<template id="w-cap-h-left"><span class="sel-cap">h.left<button type="button" class="sel-x" data-clear aria-label="Clear selection">✕</button></span></template>
+<template id="w-act-h-left"><button type="button" class="action" data-act="h.left" aria-label="Use h.left. Inserts exact h.left." aria-describedby="w-ad"><span class="a-title">Use h.left</span><span class="a-detail" id="w-ad">Use <code>h.left : P</code> as the proof of the goal.</span><code class="a-pill">exact h.left</code></button></template>
+<template id="w-cap-h-right"><span class="sel-cap">h.right<button type="button" class="sel-x" data-clear aria-label="Clear selection">✕</button></span></template>
+<template id="w-act-h-right"><button type="button" class="action" data-act="h.right" aria-label="Use h.right. Inserts exact h.right." aria-describedby="w-ad"><span class="a-title">Use h.right</span><span class="a-detail" id="w-ad">Use <code>h.right : Q</code> as the proof of the goal.</span><code class="a-pill">exact h.right</code></button></template>
+<template id="w-known0"><p class="label">Known</p><div class="known"><p>P Q : Prop</p><p><span class="name-chip">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></p></div></template>
+<template id="w-known1"><p class="label">Known</p><div class="known"><p>P Q : Prop</p><button type="button" class="h-row" data-h aria-expanded="false" aria-controls="w-parts" aria-label="h: P and Q"><span class="name-chip">h</span>&nbsp;:&nbsp;<span><span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="chev" aria-hidden="true"></span></button><div class="parts-wrap" id="w-parts" hidden><span class="parts-rail" aria-hidden="true"></span><ul class="parts" aria-label="Parts of h"><li><button type="button" class="part" data-part="h.left" aria-pressed="false" aria-label="h.left: P"><b>h.left</b>&nbsp;: P</button></li><li><button type="button" class="part" data-part="h.right" aria-pressed="false" aria-label="h.right: Q"><b>h.right</b>&nbsp;: Q</button></li></ul></div></div></template>
+<template id="w-err-4"><div class="err-card l2">
+<p class="err-head"><span class="disc disc-error" aria-hidden="true">✕</span><code class="err-code">exact h.left</code><span class="err-ln">Line 4</span></p>
+<p class="err-sum" tabindex="-1" id="w-err"><span class="err-bang" aria-hidden="true">!</span><span><code>Q</code> is needed here, but <code>h.left</code> has type <code>P</code>.</span></p>
+<div class="req-giv"><div class="rg rg-req"><p class="label">Required</p><p class="rg-v">Q</p></div><div class="rg rg-giv"><p class="label">Given</p><p class="rg-v">P</p></div></div>
+<p class="footnote err-facts"><code>h</code> holds two facts: <code>h.left : P</code> and <code>h.right : Q</code>.</p>
+<details class="lean-msg"><summary>Lean's message</summary><pre tabindex="0" aria-label="Lean&#x27;s message">Type mismatch
+  h.left
+has type
+  P
+but is expected to have type
+  Q</pre></details>
+</div></template>
+<template id="w-err-5"><div class="err-card l2">
+<p class="err-head"><span class="disc disc-error" aria-hidden="true">✕</span><code class="err-code">exact h.right</code><span class="err-ln">Line 5</span></p>
+<p class="err-sum" tabindex="-1" id="w-err"><span class="err-bang" aria-hidden="true">!</span><span><code>P</code> is needed here, but <code>h.right</code> has type <code>Q</code>.</span></p>
+<div class="req-giv"><div class="rg rg-req"><p class="label">Required</p><p class="rg-v">P</p></div><div class="rg rg-giv"><p class="label">Given</p><p class="rg-v">Q</p></div></div>
+<p class="footnote err-facts"><code>h</code> holds two facts: <code>h.left : P</code> and <code>h.right : Q</code>.</p>
+<details class="lean-msg"><summary>Lean's message</summary><pre tabindex="0" aria-label="Lean&#x27;s message">Type mismatch
+  h.right
+has type
+  Q
+but is expected to have type
+  P</pre></details>
+</div></template>
+<template id="w-step-1"><div class="step-card l2" tabindex="-1" role="group" aria-labelledby="w-sc"><div class="sc-head"><p class="label" id="w-sc">Step 1 · Line 3</p><code class="sc-code"><span class="syn-tactic">constructor</span></code><button type="button" class="sc-x" data-close aria-label="Close">✕</button></div><div class="ba"><div class="ba-col"><p class="label">Before</p><div class="goal-text"><span class="gt-goal"><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target"><span aria-hidden="true">Q <span class="sym">∧</span> P</span><span class="vh">Q and P</span></span></span></span></div></div><span class="ba-arrow" aria-hidden="true"><span class="ba-r">→</span><span class="ba-d">↓</span></span><div class="ba-col"><p class="label">After</p><p class="ba-note">Two goals, the same facts.</p><div class="goal-text"><span class="gt-goal"><span class="gt-case">case left</span><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target">Q</span></span></span><span class="gt-goal"><span class="gt-case">case right</span><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target">P</span></span></span></div></div></div><button type="button" class="btn btn-secondary" data-rewind="3">Go back to before this step</button></div></template>
+<template id="w-step-2"><div class="step-card l2" tabindex="-1" role="group" aria-labelledby="w-sc"><div class="sc-head"><p class="label" id="w-sc">Step 2 · Line 4</p><code class="sc-code"><span class="syn-tactic">exact</span> h.right</code><button type="button" class="sc-x" data-close aria-label="Close">✕</button></div><div class="ba"><div class="ba-col"><p class="label">Before</p><div class="goal-text"><span class="gt-goal"><span class="gt-case">case left</span><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target">Q</span></span></span></div></div><span class="ba-arrow" aria-hidden="true"><span class="ba-r">→</span><span class="ba-d">↓</span></span><div class="ba-col"><p class="label">After</p><p class="ba-closed"><span class="disc disc-done" aria-hidden="true"><i></i></span><span>Closes the goal <code>Q</code>.</span></p></div></div><button type="button" class="btn btn-secondary" data-rewind="4">Go back to before this step</button></div></template>
+<template id="w-step-3"><div class="step-card l2" tabindex="-1" role="group" aria-labelledby="w-sc"><div class="sc-head"><p class="label" id="w-sc">Step 3 · Line 5</p><code class="sc-code"><span class="syn-tactic">exact</span> h.left</code><button type="button" class="sc-x" data-close aria-label="Close">✕</button></div><div class="ba"><div class="ba-col"><p class="label">Before</p><div class="goal-text"><span class="gt-goal"><span class="gt-case">case right</span><span class="gt-line"><span class="gt-name">P Q</span> : Prop</span><span class="gt-line"><span class="gt-name">h</span> : <span aria-hidden="true">P <span class="sym">∧</span> Q</span><span class="vh">P and Q</span></span><span class="gt-line"><span class="turnstile" aria-hidden="true">⊢</span><span class="vh">To prove:</span> <span class="gt-target">P</span></span></span></div></div><span class="ba-arrow" aria-hidden="true"><span class="ba-r">→</span><span class="ba-d">↓</span></span><div class="ba-col"><p class="label">After</p><p class="ba-closed"><span class="disc disc-done" aria-hidden="true"><i></i></span><span>Closes the goal <code>P</code>.</span></p><p class="ba-note none-left">No goals left.</p></div></div><button type="button" class="btn btn-secondary" data-rewind="5">Go back to before this step</button></div></template>
+<template id="w-done"><div class="proved-card l2"><svg class="seal" viewBox="0 0 24 24" width="46" height="46" aria-hidden="true" focusable="false"><path d="M12 1.8l2.4 1.9 3-.3 1 2.9 2.7 1.4-.6 3 1.6 2.6-2.2 2.1-.2 3-3 .6-1.7 2.5-2.9-1-2.8 1L7.6 18l-3-.6-.2-3-2.2-2.1 1.6-2.6-.6-3 2.7-1.4 1-2.9 3 .3z" fill="currentColor"/><path d="m8 12.2 2.8 2.8L16.3 9.3" fill="none" stroke="var(--card-raised)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 tabindex="-1" id="w-proved">Proved</h3><p class="proved-text">Lean checked <code>swap</code>. No sorry, no added axioms.</p><ul class="stat-chips"><li>3 steps</li><li>2 branches</li></ul><div class="pair"><a class="btn btn-primary" href="swap.lean" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download swap.lean</a><details class="open-app"><summary class="btn btn-secondary">Open the file in the app</summary><div class="app-panel"><p>Lean Playground opens .lean files sent to it.</p><p>On iPhone or iPad: download the file, open it in the Files app under Downloads, tap Share and choose Lean Playground.</p><p>On a computer: send the file to your iPhone or iPad with AirDrop, Mail or iCloud Drive, then open it the same way.</p><div class="panel-badge"><a class="badge-link badge-40" href="https://apps.apple.com/app/id6838886059" aria-describedby="soon-panel"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/appstore-white-en.svg"><img src="../../assets/badges/appstore-black-en.svg" width="120" height="40" alt="Download on the App Store"></picture></a><p class="note" id="soon-panel">Coming soon to the App Store.</p></div></div></details></div><button type="button" class="text-btn" data-restart>Start over</button></div><div class="app-line"><p class="footnote">Lean Playground runs Lean on iPhone and iPad: change any line, and Lean checks it on the device, even offline.</p><a class="badge-link badge-40" href="https://apps.apple.com/app/id6838886059" aria-describedby="soon-live"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/appstore-white-en.svg"><img src="../../assets/badges/appstore-black-en.svg" width="120" height="40" alt="Download on the App Store"></picture></a><p class="note" id="soon-live">Coming soon to the App Store.</p></div></template>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p class="footer-links">© 2026 Serhii Ziborov<span aria-hidden="true"> · </span><a href="../../privacy/">Privacy Policy</a><span aria-hidden="true"> · </span><a href="../../terms/">Terms of Use</a><span aria-hidden="true"> · </span><a href="../../support/">Support</a><span aria-hidden="true"> · </span><a href="https://apps.apple.com/app/id6838886059">App Store</a><span aria-hidden="true"> · </span><a href="../../ru/learn/swap/" hreflang="ru" lang="ru">Русский</a></p>
+<p>Lean Playground is an independent app. It is not made or endorsed by the Lean FRO or the Mathlib community.<br>Lean 4 and Mathlib are open source under the Apache License 2.0.</p>
+<p>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</div>
+</footer>
+</body>
+</html>
