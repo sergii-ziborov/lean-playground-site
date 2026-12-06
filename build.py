@@ -65,11 +65,11 @@ T = {
     og_alt="Lean Playground: Learn Lean 4 on iPhone and iPad, with the Steps editor on an iPhone",
     title="Lean Playground — Learn Lean 4 on iPhone and iPad",
     description="Learn Lean 4 with 90 lessons, 266 flashcards and 12 labs. Prove by tapping or in code; Lean runs on "
-                "your iPhone or iPad, offline. Optional Mathlib basics.",
+                "your iPhone or iPad after a one-time Lean Core download.",
     eyebrow="Lean 4 on iPhone and iPad",
     h1="Learn Lean 4 by proving.",
     lead="90 lessons, 266 flashcards and 12 labs, with Lean itself running on your iPhone or iPad. Tap the goal to take "
-         "the next step, or write the code yourself: Lean checks every step on the device, even offline.",
+         "the next step, or write the code yourself. The first check needs Lean Core (84.1 MB); basic checks then work offline.",
     badge_alt="Download on the App Store",
     soon="Coming soon to the App Store.",
     price=f"One purchase for iPhone and iPad: US ${PRICE} or the local price. iOS 18 or later.",
@@ -235,12 +235,12 @@ T = {
     og_alt="Lean Playground: Lean 4 на iPhone и iPad, редактор «Шаги» на iPhone",
     title="Lean Playground — изучайте Lean 4 на iPhone и iPad",
     description="Lean 4 на iPhone и iPad: 90 уроков, 266 карточек и 12 лабораторий. Доказывайте касаниями или кодом — "
-                "Lean работает на устройстве без сети. Основы Mathlib.",
+                "Первая проверка требует загрузки Lean Core.",
     eyebrow="Lean 4 на iPhone и iPad",
     h1="Учите Lean 4 на доказательствах.",
     lead="90 уроков, 266 карточек и 12 лабораторий — и сам Lean, который работает на вашем iPhone или iPad. Коснитесь "
-         "цели, чтобы сделать следующий шаг, или напишите код сами: Lean проверит каждый шаг прямо на устройстве, даже "
-         "без сети.",
+         "цели, чтобы сделать следующий шаг, или напишите код сами. Для первой проверки нужен Lean Core (84,1 МБ), "
+         "после загрузки базовые проверки работают без сети.",
     badge_alt="Загрузите в App Store",
     soon="Скоро в App Store.",
     price="Одна покупка для iPhone и iPad — цену в вашей валюте покажет App Store. iOS 18 и новее.",
