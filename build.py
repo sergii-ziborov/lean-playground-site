@@ -19,7 +19,7 @@ assert BASE_URL.endswith("/"), f"BASE_URL must end with /: {BASE_URL}"
 APP_REPO = ROOT / pathlib.Path(os.environ.get("LP_APP_REPO", "../lean-playground"))
 APP_ID = "6838886059"
 STORE_URL = f"https://apps.apple.com/app/id{APP_ID}"
-RELEASED = False
+RELEASED = True
 PRICE = "4.99"
 CURRENCY = "USD"
 UPDATED = datetime.date.today().isoformat()
@@ -27,7 +27,7 @@ YEAR = "2026"
 BASE_PATH = urllib.parse.urlparse(BASE_URL).path  # root-relative prefix, used only by 404.html
 
 # Numbers printed in the copy. The build fails if the data counts something else (site.md §1.1).
-EXPECTED = dict(lessons=88, modules=14, cards=266, decks=15, labs=12)
+EXPECTED = dict(lessons=90, modules=14, cards=266, decks=15, labs=12)
 SIZES = {
     "en": dict(download="418.5 MB", ondevice="about 2.4 GB", needed="about 2.8 GB"),
     "ru": dict(download="418,5 МБ", ondevice="около 2,4 ГБ", needed="около 2,8 ГБ"),
@@ -64,22 +64,22 @@ T = {
                "countries and regions. App Store is a service mark of Apple Inc.",
     og_alt="Lean Playground: Learn Lean 4 on iPhone and iPad, with the Steps editor on an iPhone",
     title="Lean Playground — Learn Lean 4 on iPhone and iPad",
-    description="Learn Lean 4 with 88 lessons, 266 flashcards and 12 labs. Prove by tapping or in code; Lean runs on "
+    description="Learn Lean 4 with 90 lessons, 266 flashcards and 12 labs. Prove by tapping or in code; Lean runs on "
                 "your iPhone or iPad, offline. Optional Mathlib basics.",
     eyebrow="Lean 4 on iPhone and iPad",
     h1="Learn Lean 4 by proving.",
-    lead="88 lessons, 266 flashcards and 12 labs, with Lean itself running on your iPhone or iPad. Tap the goal to take "
+    lead="90 lessons, 266 flashcards and 12 labs, with Lean itself running on your iPhone or iPad. Tap the goal to take "
          "the next step, or write the code yourself: Lean checks every step on the device, even offline.",
     badge_alt="Download on the App Store",
     soon="Coming soon to the App Store.",
     price=f"One purchase for iPhone and iPad: US ${PRICE} or the local price. iOS 18 or later.",
     see_course="See the course",
-    chips=("88 lessons · 14 modules", "266 flashcards", "12 labs", "Runs offline", "No account, no ads"),
+    chips=("90 lessons · 14 modules", "266 flashcards", "12 labs", "Runs offline", "No account, no ads"),
     device_alt="The Steps editor on iPhone, proving that P ∧ Q implies Q ∧ P.",
     screens_h="Inside the app", strip_label="Screenshots",
     shots=(
         "Learn Lean 4 by proving: the Steps editor splits the goal Q ∧ P into two goals after one tap.",
-        "88 lessons, 14 modules: a lesson on induction with a diagram of the base case and the step.",
+        "90 lessons, 14 modules: a lesson on induction with a diagram of the base case and the step.",
         "Why a proof beats a test: the Labs tab with the first lab cards, Tests vs proof, The midpoint that overflows "
         "and Money from nowhere.",
         "Mathlib basics, offline: a file using ring and linarith on real numbers, marked Proved.",
@@ -101,7 +101,7 @@ T = {
         ("⌘R", "Side by side on iPad", "On iPad the code and the proof state sit next to each other, and lessons keep "
          "the exercise beside the text. With a keyboard, ⌘R runs the file."),
     ),
-    course_h="88 lessons in 14 modules",
+    course_h="90 lessons in 14 modules",
     course_intro="From your first `#eval` to proofs about programs. Modules 1 and 2 come with the app; the others "
                  "download once when you open them, and all of them are included.",
     labs_h="Why a proof beats a test",
@@ -129,8 +129,8 @@ T = {
     privacy=(
         ("No account", "There's nothing to sign up for: open the app and start."),
         ("No ads, no tracking", "No analytics either. We don't receive your files, proofs or progress."),
-        ("Online only when you ask", "For course packs, Mathlib basics and imports from GitHub. Everything else works "
-         "offline."),
+        ("One-time setup", "Lean Core downloads before the first check. The app also fetches the course catalog. "
+         "Open a course pack, download Mathlib basics or import from GitHub when you need it."),
         ("Everything included", "One purchase for iPhone and iPad: every lesson, deck, lab and course pack. No "
          "subscription, no in-app purchases."),
     ),
@@ -138,18 +138,18 @@ T = {
     faq_h="Questions",
     faq=(
         ("Can I learn Lean 4 on iPhone or iPad?",
-         "Yes. Lean Playground has 88 lessons in 14 modules, 266 flashcards and 12 labs, and Lean 4 itself runs inside "
+         "Yes. Lean Playground has 90 lessons in 14 modules, 266 flashcards and 12 labs, and Lean 4 itself runs inside "
          "the app. Every example, exercise and file you write is checked on the device by Lean, not by a simulation."),
         ("Does it work offline?",
-         "Yes. Lean runs on your device, and there is no account. Modules 1 and 2 come with the app; the other modules, "
-         "and Mathlib basics if you want it, download once from public files on GitHub and then work without a "
-         "network."),
+         "You can read included lessons and flashcards offline right away. The first check needs a one-time Lean Core "
+         "download (84.1 MB, about 378 MB installed). Reconnect to resume setup automatically. Basic checks and downloaded "
+         "lessons work offline after setup."),
         ("Does it include Mathlib?",
          "It includes Mathlib basics, an optional download of 418.5 MB (about 2.4 GB on the device) with the everyday "
          "part of Mathlib: tactics such as ring, linarith, norm_num, positivity, field_simp and gcongr; ℕ, ℤ, ℚ, ℝ, ℂ "
          "and ZMod n; primes, divisors, finite sums, sets, orders, groups and simple graphs. It is not all of Mathlib: "
-         "there is no topology or analysis, and the app says when a file needs a module that isn't included. The "
-         "course itself doesn't need Mathlib."),
+         "there is no topology or analysis, and the app says when a file needs a module that isn't included. Exercises in "
+         "module 14 that import Mathlib require the separate Mathlib basics download."),
         ("Do I need to know programming or higher mathematics first?",
          "No. The first module starts with #eval and types; the second teaches you to read a goal and prove with taps. "
          "When you first open the app you pick a route, \"I program\" or \"I study mathematics\", and Learn suggests "
@@ -185,9 +185,9 @@ T = {
         tiles=("implementations", "properties", "counterexample"),
         story=("An API returns at most 100 items per page. The Rust function `page_size` takes the number a client "
                "asked for and caps it at 100.",
-               "Two properties say what “caps it” means. Pick an implementation and see which of them hold."),
+               "The first two properties leave a gap. Compare three implementations to see what happens above 100."),
         frame=("Experiment", "Results prepared with Lean"),
-        picker="Implementation", names=dict(min="Capped at 100", zero="Always 0"),
+        picker="Implementation", names=dict(min="Capped at 100", zero="Always 0", drop="0 above 100"),
         callout=("What Lean checked",
                  "Lean did not read the Rust code. It checked a Lean model of `page_size`, written by hand to match it. "
                  "If the model and the Rust differ, these results say nothing about the Rust.",
@@ -205,8 +205,10 @@ T = {
         panel="Results for {name}", marked="line {n}, used by the counterexample",
         provenance="Prepared on {date} from {path} at revision {rev}, with Lean {version}. This page doesn't run Rust "
                    "or Lean; it shows the saved results.",
-        takeaway=("Takeaway", "The first property alone lets a function that always returns 0 pass. The second one "
-                              "rules it out: together they say what “caps at 100” means."),
+        samples="Boundary values",
+        takeaway=("Takeaway", "Both original properties accept the function that returns the request through 100 and "
+                              "drops to 0 above it. The missing rule is that every request above 100 returns 100. "
+                              "The full contract is ∀ n : Nat, pageSize n = min n 100."),
         app="In the app, the lessons “{a}” and “{b}” write this function in Lean and prove it step by step.",
     ),
     lessons_word=lambda n: f"{n} lesson" if n == 1 else f"{n} lessons",
@@ -232,23 +234,23 @@ T = {
                "странах и регионах. App Store — знак обслуживания Apple Inc.",
     og_alt="Lean Playground: Lean 4 на iPhone и iPad, редактор «Шаги» на iPhone",
     title="Lean Playground — изучайте Lean 4 на iPhone и iPad",
-    description="Lean 4 на iPhone и iPad: 88 уроков, 266 карточек и 12 лабораторий. Доказывайте касаниями или кодом — "
+    description="Lean 4 на iPhone и iPad: 90 уроков, 266 карточек и 12 лабораторий. Доказывайте касаниями или кодом — "
                 "Lean работает на устройстве без сети. Основы Mathlib.",
     eyebrow="Lean 4 на iPhone и iPad",
     h1="Учите Lean 4 на доказательствах.",
-    lead="88 уроков, 266 карточек и 12 лабораторий — и сам Lean, который работает на вашем iPhone или iPad. Коснитесь "
+    lead="90 уроков, 266 карточек и 12 лабораторий — и сам Lean, который работает на вашем iPhone или iPad. Коснитесь "
          "цели, чтобы сделать следующий шаг, или напишите код сами: Lean проверит каждый шаг прямо на устройстве, даже "
          "без сети.",
     badge_alt="Загрузите в App Store",
     soon="Скоро в App Store.",
     price="Одна покупка для iPhone и iPad — цену в вашей валюте покажет App Store. iOS 18 и новее.",
     see_course="Посмотреть курс",
-    chips=("88 уроков · 14 модулей", "266 карточек", "12 лабораторий", "Работает без сети", "Без аккаунта и рекламы"),
+    chips=("90 уроков · 14 модулей", "266 карточек", "12 лабораторий", "Работает без сети", "Без аккаунта и рекламы"),
     device_alt="Редактор «Шаги» на iPhone: доказательство того, что из P ∧ Q следует Q ∧ P.",
     screens_h="Внутри приложения", strip_label="Снимки экрана",
     shots=(
         "Доказывайте касаниями: редактор «Шаги» после одного касания делит цель Q ∧ P на две.",
-        "88 уроков, 14 модулей: урок об индукции со схемой базы и шага.",
+        "90 уроков, 14 модулей: урок об индукции со схемой базы и шага.",
         "Почему тестов недостаточно: вкладка «Лаборатории» с первыми карточками — «Тесты и доказательство», "
         "«Середина, которая переполняется», «Деньги из воздуха».",
         "Основы Mathlib без сети: файл с ring и linarith на вещественных числах, отмеченный «Доказано».",
@@ -272,7 +274,7 @@ T = {
         ("⌘R", "На iPad — рядом", "На iPad код и состояние доказательства видны рядом, а в уроках упражнение стоит рядом "
          "с текстом. С клавиатурой файл запускается по ⌘R."),
     ),
-    course_h="88 уроков в 14 модулях",
+    course_h="90 уроков в 14 модулях",
     course_intro="От первого `#eval` до доказательств о программах. Модули 1 и 2 уже в приложении, остальные "
                  "скачиваются один раз, когда вы их откроете, и все они входят в покупку.",
     labs_h="Почему тестов недостаточно",
@@ -300,8 +302,8 @@ T = {
     privacy=(
         ("Без аккаунта", "Регистрироваться не нужно: откройте приложение и начинайте."),
         ("Без рекламы и отслеживания", "И без аналитики. Мы не получаем ваши файлы, доказательства и прогресс."),
-        ("В сети — только по вашей просьбе", "За пакетами курса, основами Mathlib и импортом из GitHub. Всё остальное "
-         "работает без сети."),
+        ("Разовая настройка", "Перед первой проверкой скачивается Lean Core. Приложение также получает каталог курса. "
+         "Пакеты уроков, основы Mathlib и импорт из GitHub доступны по запросу."),
         ("Всё включено", "Одна покупка для iPhone и iPad: все уроки, колоды, лаборатории и пакеты курса. Без подписки "
          "и встроенных покупок."),
     ),
@@ -309,17 +311,18 @@ T = {
     faq_h="Вопросы",
     faq=(
         ("Можно ли изучать Lean 4 на iPhone или iPad?",
-         "Да. В Lean Playground 88 уроков в 14 модулях, 266 карточек и 12 лабораторий, а сам Lean 4 работает внутри "
+         "Да. В Lean Playground 90 уроков в 14 модулях, 266 карточек и 12 лабораторий, а сам Lean 4 работает внутри "
          "приложения. Каждый пример, упражнение и ваш файл проверяет на устройстве настоящий Lean, а не имитация."),
         ("Работает ли приложение без интернета?",
-         "Да. Lean работает на устройстве, аккаунта нет. Модули 1 и 2 встроены в приложение; остальные модули и, если "
-         "нужно, основы Mathlib скачиваются один раз из открытых файлов на GitHub и дальше работают без сети."),
+         "Встроенные уроки и карточки можно читать без сети сразу. Для первой проверки нужно один раз скачать Lean Core "
+         "(84,1 МБ, около 378 МБ после установки). Загрузка продолжится при подключении к сети. После настройки базовые "
+         "проверки и скачанные уроки работают без сети."),
         ("Есть ли в приложении Mathlib?",
          "Есть основы Mathlib — загрузка по желанию: 418,5 МБ, около 2,4 ГБ на устройстве. В них повседневная часть "
          "Mathlib: тактики ring, linarith, norm_num, positivity, field_simp и gcongr; ℕ, ℤ, ℚ, ℝ, ℂ и ZMod n; простые "
          "числа, делители, конечные суммы, множества, порядки, группы и простые графы. Это не весь Mathlib: топологии и "
-         "анализа нет, и приложение скажет, если файлу нужен модуль, которого в основах нет. Самому курсу Mathlib не "
-         "нужен."),
+         "анализа нет, и приложение скажет, если файлу нужен модуль, которого в основах нет. Для упражнений модуля 14 "
+         "с импортом Mathlib нужна отдельная загрузка основ Mathlib."),
         ("Нужно ли сначала знать программирование или высшую математику?",
          "Нет. Первый модуль начинается с #eval и типов, второй учит читать цель и доказывать касаниями. При первом "
          "запуске вы выбираете путь — «Я программирую» или «Я изучаю математику», — и «Учёба» подскажет, с чего "
@@ -357,10 +360,9 @@ T = {
         tiles=("реализации", "свойства", "контрпример"),
         story=("API отдаёт не больше 100 записей на страницу. Функция `page_size` на Rust берёт число, которое запросил "
                "клиент, и ограничивает его сотней.",
-               "Что значит «ограничивает», говорят два свойства. Выберите реализацию и посмотрите, какие из них "
-               "выполняются."),
+               "Первые два свойства оставляют пробел. Сравните три реализации и посмотрите, что происходит при запросе больше 100."),
         frame=("Опыт", "Результаты получены заранее с Lean"),
-        picker="Реализация", names=dict(min="С ограничением", zero="Всегда 0"),
+        picker="Реализация", names=dict(min="С ограничением", zero="Всегда 0", drop="0 выше 100"),
         callout=("Что проверил Lean",
                  "Lean не читал код на Rust. Он проверил модель `page_size` на Lean, написанную вручную по этому коду. "
                  "Если модель и код на Rust расходятся, эти результаты ничего не говорят о Rust.",
@@ -379,8 +381,10 @@ T = {
         panel="Результаты: {name}", marked="строка {n}, её использует контрпример",
         provenance="Подготовлено {date} по {path}, ревизия {rev}, Lean {version}. Эта страница не запускает ни Rust, "
                    "ни Lean — она показывает сохранённые результаты.",
-        takeaway=("Вывод", "Одно первое свойство пропускает функцию, которая всегда возвращает 0. Второе её отсекает: "
-                           "вместе они и говорят, что значит «ограничить сотней»."),
+        samples="Значения на границе",
+        takeaway=("Вывод", "Оба исходных свойства выполняются у функции, которая возвращает запрос до 100 включительно "
+                           "и 0 выше. Недостающее правило требует возвращать 100 для каждого запроса больше 100. "
+                           "Полный контракт: ∀ n : Nat, pageSize n = min n 100."),
         app="В приложении уроки «{a}» и «{b}» пишут эту функцию на Lean и шаг за шагом доказывают её свойства.",
     ),
     lessons_word=lambda n: f"{n} " + ("урок" if n % 10 == 1 and n % 100 != 11 else
@@ -1082,7 +1086,7 @@ WALK_STRINGS = """eyebrow title lead view viewLive viewAll progress back backNam
 hintGoal hintH hintPart hintOther under liveOne inserts hName parts resultSplit resultClosed errLine required given message
 stepLabel before after twoGoals closes noneLeft rewind close pillDraft1 pillDraft2 pillError1 pillError2 pillProved
 treeRoot treeBranch treeSplit treeProved treeOpen treeCurrent treeError proved provedText steps branches startOver
-download openApp shareHint instructions appLine soon provenance codeLabel allStart all1 all2 allWrong all3 allFinished
+download openApp solve shareHint instructions appLine soon provenance codeLabel allStart all1 all2 allWrong all3 allFinished
 errFacts""".split()
 MONTH_NAMES = {"en": "January February March April May June July August September October November December".split(),
                "ru": MONTHS["ru"]}
@@ -1149,12 +1153,11 @@ def load_lab():
     props = [p["id"] for p in lab.get("properties", [])]
     found = {(r["implementation"], r["property"]) for r in lab.get("results", [])}
     missing = [f"{i}/{p}" for i in impls for p in props if (i, p) not in found]
-    if impls != ["min", "zero"] or len(props) != 2 or missing:
-        fail(f"{rel}: expected the implementations min and zero with two results each (missing {missing})")
-    counter = [r for r in lab["results"] if r["verdict"] == "counterexample"]
-    if [(r["implementation"], r["requested"], r["expected"], r["actual"]) for r in counter] != [("zero", 1, 1, 0)]:
-        fail(f"{rel}: the copy says only Always 0 fails, at requested = 1 (expected 1, actual 0); the data now says "
-             f"{counter}. Update the copy in build.py.")
+    if impls != ["min", "zero", "drop"] or props != ["never_over", "keeps_small", "caps_large", "contract"] or missing:
+        fail(f"{rel}: expected three implementations and four properties (missing {missing})")
+    expected = {"min": [99, 100, 100], "zero": [0, 0, 0], "drop": [99, 100, 0]}
+    if any(i["samples"] != expected[i["id"]] for i in lab["implementations"]):
+        fail(f"{rel}: boundary values changed. Update the interpretation in build.py.")
     return lab
 
 
@@ -1260,6 +1263,10 @@ def download_link(walk):
     return f'<a class="btn btn-primary" href="{esc(walk["file"])}" download>{ICON_DOWNLOAD}{esc(walk["strings"]["download"])}</a>'
 
 
+def solve_link(walk):
+    return f'<a class="btn btn-secondary" href="leanplayground://lesson/swap-parts">{esc(walk["strings"]["solve"])}</a>'
+
+
 def before_after(walk, x, live=False):
     """A step's goals before and after (§3.3 step card, §3.6 All steps). In the live card "No goals left." shows only
     once the whole proof is done, so the script can drop it (class none-left)."""
@@ -1313,7 +1320,7 @@ def walk_templates(walk, lang, rel):
     done = (f'<div class="proved-card l2">{SEAL}<h3 tabindex="-1" id="w-proved">{esc(s["proved"])}</h3>'
             f'<p class="proved-text">{inline(s["provedText"])}</p><ul class="stat-chips"><li>{esc(s["steps"])}</li>'
             f'<li>{esc(s["branches"])}</li></ul><div class="pair">{download_link(walk)}'
-            f'{open_app(walk, lang, rel, "soon-panel")}</div><button type="button" class="text-btn" data-restart>'
+            f'{open_app(walk, lang, rel, "soon-panel")}{solve_link(walk)}</div><button type="button" class="text-btn" data-restart>'
             f'{esc(s["startOver"])}</button></div><div class="app-line"><p class="footnote">{esc(s["appLine"])}</p>'
             f'{badge40(lang, rel, "soon-live")}</div>')
     # The result strips (§3.3): after the split, and after each branch closes (naming the other branch's goal).
@@ -1379,7 +1386,8 @@ def walk_all_steps(walk, lang, rel):
 <div class="all-finished">
 <h3>{esc(s['allFinished'])}</h3>
 {proved}
-<div class="pair">{download_link(walk)}{open_app(walk, lang, rel, "soon-all")}</div>
+<div class="pair">{download_link(walk)}{open_app(walk, lang, rel, "soon-all")}{solve_link(walk)}</div>
+<div class="app-line">{badge40(lang, rel, "soon-all-final")}</div>
 </div>
 <p class="footnote provenance">{esc(s['provenance'])}</p>
 </section>"""
@@ -1470,9 +1478,12 @@ def lab_page(lang, lab, data, css_hash):
         kind = "ok" if ok else "bad"
         code = r["lean"] if ok else p["statement"] + "\n\n" + r["lean"]
         head_text = c["verdicts"][2] if ok else fill(c["verdicts"][3], r=r["requested"])
+        explanation = c["reasons"].get((impl, p["id"]))
+        if explanation is None:
+            explanation = f'`pageSize {r["requested"]} = {r["actual"]}`.' if not ok else head_text
         body = [f'<pre class="lean-block" tabindex="0" aria-label="Lean: {attr(p["id"])}"><code>{highlight(code)}</code></pre>',
                 f'<div class="verdict verdict-{kind}">{ICON_CHECK if ok else ICON_CROSS}<p><strong>{esc(head_text)}</strong>'
-                f'<span class="verdict-why">{inline(c["reasons"][(impl, p["id"])])}</span></p></div>']
+                f'<span class="verdict-why">{inline(explanation)}</span></p></div>']
         if not ok:
             impl_data = next(i for i in lab["implementations"] if i["id"] == impl)
             labels = c["counter"]
@@ -1508,11 +1519,19 @@ def lab_page(lang, lab, data, css_hash):
         panels.append(f'<div class="impl" data-impl="{impl}">\n<h3 class="impl-title">{esc(fill(c["panel"], name=c["names"][impl]))}</h3>\n'
                       f'{pair}\n<h4 class="label props-label">{esc(c["properties"])}</h4>\n<div class="props">{props}</div>\n</div>')
 
+    samples = "".join(
+        f'<tr><th scope="row">{esc(c["names"][i["id"]])}</th>'
+        + "".join(f'<td>{value}</td>' for value in i["samples"]) + '</tr>'
+        for i in lab["implementations"]
+    )
     frame = f"""<section class="lab-frame l2" aria-labelledby="frame-title">
 <div class="frame-head"><h2 id="frame-title" class="label">{esc(c['frame'][0])}</h2><p class="footnote">{esc(c['frame'][1])}</p></div>
 <fieldset class="picker"><legend>{esc(c['picker'])}</legend><div class="radio-cards">{radios}</div></fieldset>
 <div class="callout"><p class="label">{esc(c['callout'][0])}</p><p>{inline(c['callout'][1])}</p><p>{inline(c['callout'][2])}</p></div>
 {chr(10).join(panels)}
+<table class="boundary-values"><caption>{esc(c['samples'])}</caption>
+<thead><tr><th scope="col">{esc(c['picker'])}</th><th scope="col">99</th><th scope="col">100</th><th scope="col">101</th></tr></thead>
+<tbody>{samples}</tbody></table>
 </section>"""
     prov = fill(esc(c["provenance"]), date=esc(long_date(lab["preparedOn"], lang)), path=path_html,
                 rev=f'<code>{esc(src["revision"][:12])}</code>', version=esc(lab["lean"]))

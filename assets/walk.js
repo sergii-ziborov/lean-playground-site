@@ -167,7 +167,7 @@ function click(e) {
 // iPhone or iPad, after release, if the file can be shared: the share sheet instead of the panel.
 function shareable(root) {
   const ua = navigator.userAgent, d = $(".open-app", root);
-  if (!d || $("#main").dataset.released != "true" || !navigator.canShare ||
+  if (!d || $("#main").dataset.released != "true" || !navigator.share || !navigator.canShare ||
       !(/iPhone|iPad/.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)))) return;
   const file = new File([W.head.concat(W.states[W.done].lines).join("\n") + "\n"], W.file, {type: "text/plain"});
   if (!navigator.canShare({files: [file]})) return;
